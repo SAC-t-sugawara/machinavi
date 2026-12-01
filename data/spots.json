@@ -1,1 +1,94 @@
-
+{
+  "spots": [
+    {
+      "id": "54b0388e-ff1a-5ddb-8222-0ea5b5a9c9a6",
+      "municipality_code": "16202",
+      "category": "event",
+      "name": "高岡駅前マルシェ",
+      "description": "地元野菜・手工芸品の販売。子供連れOK。",
+      "address": "富山県高岡市駅前通り",
+      "location": {
+        "lat": 36.741,
+        "lng": 137.015
+      },
+      "phone": "0766-22-3333",
+      "valid_from": "2026-12-06T10:00:00",
+      "valid_until": "2026-12-06T15:00:00",
+      "is_sponsored": false,
+      "source_url": "https://takaoka-event.jp/marche"
+    },
+    {
+      "id": "a1b2c3d4-e5f6-7g8h-9i0j-1k2l3m4n5o6p",
+      "municipality_code": "16202",
+      "category": "event",
+      "name": "高岡古城公園イルミネーション",
+      "description": "17:00〜21:00 点灯。入場無料。",
+      "address": "富山県高岡市古城町",
+      "location": {
+        "lat": 36.755,
+        "lng": 137.02
+      },
+      "phone": null,
+      "valid_from": "2026-12-06T17:00:00",
+      "valid_until": "2027-01-12T21:00:00",
+      "is_sponsored": false,
+      "source_url": "https://takaoka-event.jp/illumination"
+    },
+    {
+      "id": "b2c3d4e5-f6g7-h8i9-j0k1-l2m3n4o5p6q7",
+      "municipality_code": "16202",
+      "category": "childcare",
+      "name": "高岡市子育て支援センター",
+      "description": "0歳〜未就学就学児向けの遊び場と相談窓口。予約不要。",
+      "address": "富山県高岡市御馬出町",
+      "location": {
+        "lat": 36.758,
+        "lng": 137.028
+      },
+      "phone": "0766-22-4444",
+      "valid_from": "2026-12-01T00:00:00",
+      "valid_until": "2027-12-01T00:00:00",
+      "is_sponsored": false,
+      "source_url": "https://www.city.takaoka.toyama.jp/childcare"
+    },
+    {
+      "id": "c3d4e5f6-g7h8-i9j0-k1l2-m3n4o5p6q7r8",
+      "municipality_code": "16202",
+      "category": "life",
+      "name": "片原町ゴミステーション",
+      "description": "火・金 可燃ゴミ。朝7:00までに出す。",
+      "address": "富山県高岡市片原町",
+      "location": {
+        "lat": 36.748,
+        "lng": 137.035
+      },
+      "phone": "0766-22-6666",
+      "valid_from": "2026-12-01T00:00:00",
+      "valid_until": "2027-12-01T00:00:00",
+      "is_sponsored": false,
+      "source_url": "https://www.city.takaoka.toyama.jp/garbage"
+    },
+    {
+      "id": "d4e5f6g7-h8i9-j0k1-l2m3-n4o5p6q7r8s9",
+      "municipality_code": "16202",
+      "category": "disaster",
+      "name": "高岡中央病院（休日当番医）",
+      "description": "内科・外科。本日9:00〜17:00休日当番医診療。",
+      "address": "富山県高岡市駅南1丁目1-1",
+      "location": {
+        "lat": 36.7541,
+        "lng": 137.0255
+      },
+      "phone": "0766-22-1111",
+      "valid_from": "2026-12-01T09:00:00",
+      "valid_until": "2026-12-01T17:00:00",
+      "is_sponsored": false,
+      "source_url": "https://takaoka-med.jp/doctor"
+    }
+  ],
+  "generated_at": "2026-12-01T12:00:00",
+  "municipality": {
+    "code": "16202",
+    "name": "高岡市"
+  }
+}
