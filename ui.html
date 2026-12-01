@@ -1254,6 +1254,40 @@ function appleUrl(spot) {
   )}`;
 }
 
+function sourceLink(spot, variant = "card") {
+  if (!spot.source_url) return "";
+
+  try {
+    const url = new URL(spot.source_url);
+
+    if (!["https:", "http:"].includes(url.protocol)) {
+      return "";
+    }
+
+    const isDetail = variant === "detail";
+    const className = isDetail ? "source-action" : "source-link";
+    const label = isDetail
+      ? "掲載元で詳細を確認"
+      : "掲載ページ";
+
+    return `
+      <a
+        class="${className}"
+        href="${esc(url.href)}"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="${esc(url.hostname)} の掲載ページを開く"
+        aria-label="${esc(spot.name)}の掲載元を新しいタブで開く"
+      >
+        <span>${label}</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    `;
+  } catch {
+    return "";
+  }
+}
+
 function toast(message) {
   clearTimeout(toastTimer);
   $("toast").textContent = message;
@@ -1487,15 +1521,20 @@ function renderList() {
 
         <div class="card-bottom">
           <span class="card-hint">
-            ${hasLocation(spot) ? "選択して詳細を見る ↗" : "位置情報なし · 詳細は確認できます"}
+            ${hasLocation(spot) ? "📍 地図で確認" : "位置情報なし"}
           </span>
-          <a
-            class="map-link"
-            href="${esc(googleUrl(spot))}"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="${esc(spot.name)}をGoogleマップで開く"
-          >Googleマップ ↗</a>
+
+          <div class="card-links">
+            ${sourceLink(spot, "card")}
+
+            <a
+              class="map-link"
+              href="${esc(googleUrl(spot))}"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="${esc(spot.name)}をGoogleマップで開く"
+            >地図 ↗</a>
+          </div>
         </div>
       </article>
     `;
@@ -1564,8 +1603,11 @@ function renderDetail() {
     </div>
 
     <div class="detail-actions">
+      ${sourceLink(spot, "detail")}
+
       <a
         href="${esc(googleUrl(spot))}"
+        class="secondary"
         target="_blank"
         rel="noopener noreferrer"
       >Googleマップ ↗</a>
