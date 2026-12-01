@@ -16,7 +16,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # 全履歴を取得（競合防止）
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -40,6 +40,5 @@ jobs:
             exit 0
           fi
           git commit -m "Auto-collect events [$(date +%Y-%m-%d)]"
-          # リモートの変更を先に取り込んでからpush（競合防止）
-          git pull --rebase origin main
+          git pull --rebase origin main || true
           git push origin main
