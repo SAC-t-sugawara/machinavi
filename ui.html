@@ -1145,4 +1145,704 @@ function categoryInfo(spot) {
   );
 }
 
-function h
+function hasLocation(spot) {
+  return Number.isFinite(spot.lat) && Number.isFinite(spot.lng);
+}
+
+function isOngoing(spot) {
+  const now = Date.now();
+  return (
+    spot.fromMs !== null &&
+    spot.untilMs !== null &&
+    spot.fromMs <= now &&
+    now <= spot.untilMs
+  );
+}
+
+function stateBadge(spot) {
+  if (isOngoing(spot)) {
+    return '<span class="state-chip">● 開催中</span>';
+  }
+
+  if (spot.untilMs !== null && Date.now() > spot.untilMs) {
+    return '<span class="state-chip ended">終了</span>';
+  }
+
+  return "";
+}
+
+/* ==========================================
+   日付・距離・外部リンク
+========================================== */
+function dayText(ms) {
+  const date = new Date(ms);
+  const parts = new Intl.DateTimeFormat("ja-JP", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    weekday: "short"
+  }).formatToParts(date);
+
+  const get = type => parts.find(p => p.type === type)?.value || "";
+  const currentYear = new Intl.DateTimeFormat("ja-JP", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric"
+  }).formatToParts(new Date()).find(p => p.type === "year")?.value;
+
+  const prefix = get("year") === currentYear ? "" : `${get("year")}/`;
+  return `${prefix}${get("month")}/${get("day")}(${get("weekday")})`;
+}
+
+function dateRange(spot) {
+  const a = spot.fromMs;
+  const b = spot.untilMs;
+
+  if (a === null && b === null) return "日程の記載なし";
+  if (a === null) return `〜 ${dayText(b)}`;
+  if (b === null) return `${dayText(a)} 〜`;
+  if (dayText(a) === dayText(b)) return dayText(a);
+
+  return `${dayText(a)} 〜 ${dayText(b)}`;
+}
+
+function distanceKm(spot) {
+  if (!userLocation || !hasLocation(spot)) return Infinity;
+
+  const rad = n => n * Math.PI / 180;
+  const dLat = rad(spot.lat - userLocation.lat);
+  const dLng = rad(spot.lng - userLocation.lng);
+
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(rad(userLocation.lat)) *
+    Math.cos(rad(spot.lat)) *
+    Math.sin(dLng / 2) ** 2;
+
+  return 6371 * 2 * Math.atan2(
+    Math.sqrt(a),
+    Math.sqrt(Math.max(0, 1 - a))
+  );
+}
+
+function distanceLabel(spot) {
+  const distance = distanceKm(spot);
+  if (!Number.isFinite(distance)) return "";
+  return distance < 1
+    ? `約 ${Math.round(distance * 1000)} m`
+    : `約 ${distance.toFixed(1)} km`;
+}
+
+function googleUrl(spot) {
+  const query = hasLocation(spot)
+    ? `${spot.lat},${spot.lng}`
+    : `${spot.name} ${spot.address}`;
+
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+function appleUrl(spot) {
+  if (hasLocation(spot)) {
+    return (
+      `https://maps.apple.com/?ll=${spot.lat},${spot.lng}` +
+      `&q=${encodeURIComponent(spot.name)}`
+    );
+  }
+
+  return `https://maps.apple.com/?q=${encodeURIComponent(
+    `${spot.name} ${spot.address}`
+  )}`;
+}
+
+function toast(message) {
+  clearTimeout(toastTimer);
+  $("toast").textContent = message;
+  $("toast").hidden = false;
+  toastTimer = setTimeout(() => {
+    $("toast").hidden = true;
+  }, 4500);
+}
+
+/* ==========================================
+   地図
+========================================== */
+if (window.L) {
+  map = L.map("map", {
+    zoomControl: false,
+    scrollWheelZoom: true
+  }).setView([36.7541, 137.0123], 12);
+
+  L.tileLayer(
+    "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+    {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>' +
+        ' &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>'
+    }
+  ).addTo(map);
+
+  L.control.zoom({ position: "bottomright" }).addTo(map);
+  markerLayer = L.layerGroup().addTo(map);
+
+  new ResizeObserver(() => {
+    requestAnimationFrame(() => map.invalidateSize());
+  }).observe($("map"));
+} else {
+  const error = document.createElement("div");
+  error.className = "map-error";
+  error.textContent =
+    "地図ライブラリを読み込めませんでした。通信環境をご確認ください。リストは引き続き利用できます。";
+  $("mapPanel").appendChild(error);
+}
+
+function renderMarkers() {
+  if (!map) return;
+
+  markerLayer.clearLayers();
+
+  visibleSpots.filter(hasLocation).forEach(spot => {
+    const info = categoryInfo(spot);
+    const selected = spot.id === selectedId;
+
+    const icon = L.divIcon({
+      className: "",
+      html:
+        `<div class="pin ${selected ? "selected" : ""}" ` +
+        `style="--pin-color:${info.color}">${info.icon}</div>`,
+      iconSize: [34, 34],
+      iconAnchor: [17, 17]
+    });
+
+    const marker = L.marker([spot.lat, spot.lng], {
+      icon,
+      title: spot.name,
+      alt: spot.name,
+      keyboard: true,
+      zIndexOffset: selected ? 1000 : 0
+    });
+
+    marker.bindTooltip(esc(spot.name), {
+      direction: "top",
+      offset: [0, -16]
+    });
+
+    marker.on("click", () => selectSpot(spot.id, "marker"));
+    marker.addTo(markerLayer);
+  });
+}
+
+function fitVisible(showMessage = true) {
+  if (!map) {
+    if (showMessage) toast("地図を読み込めませんでした。");
+    return;
+  }
+
+  const locations = visibleSpots.filter(hasLocation);
+
+  if (!locations.length) {
+    if (showMessage) toast("表示できる位置情報がありません。");
+    return;
+  }
+
+  map.fitBounds(
+    locations.map(s => [s.lat, s.lng]),
+    {
+      padding: [55, 65],
+      maxZoom: 14,
+      animate: !reducedMotion
+    }
+  );
+}
+
+/* ==========================================
+   フィルターと並び替え
+========================================== */
+function renderFilters() {
+  $("filters").innerHTML = Object.entries(CATEGORIES).map(([key, info]) => {
+    const count = key === "all"
+      ? SPOTS.length
+      : SPOTS.filter(s => s.category === key).length;
+
+    return `
+      <button
+        type="button"
+        class="filter ${category === key ? "active" : ""}"
+        data-category="${key}"
+        aria-pressed="${category === key}"
+      >
+        <span>${info.icon}</span>
+        ${info.label}
+        <span class="filter-count">${count}</span>
+      </button>
+    `;
+  }).join("");
+}
+
+function getFilteredSpots() {
+  const query = $("search").value.trim().toLocaleLowerCase("ja");
+  const ongoingOnly = $("ongoingOnly").checked;
+
+  const result = SPOTS.filter(spot => {
+    if (category !== "all" && spot.category !== category) return false;
+    if (ongoingOnly && !isOngoing(spot)) return false;
+
+    const searchable =
+      `${spot.name} ${spot.address} ${spot.description} ${categoryInfo(spot).label}`
+      .toLocaleLowerCase("ja");
+
+    return !query || searchable.includes(query);
+  });
+
+  const sort = $("sort").value;
+
+  if (sort === "name") {
+    result.sort((a, b) => a.name.localeCompare(b.name, "ja"));
+  } else if (sort === "date") {
+    result.sort((a, b) => {
+      const aTime = a.fromMs ?? Infinity;
+      const bTime = b.fromMs ?? Infinity;
+      return aTime === bTime ? 0 : aTime - bTime;
+    });
+  } else if (sort === "distance" && userLocation) {
+    result.sort((a, b) => {
+      const da = distanceKm(a);
+      const db = distanceKm(b);
+      return da === db ? 0 : da - db;
+    });
+  }
+
+  return result;
+}
+
+/* ==========================================
+   リスト
+========================================== */
+function renderList() {
+  $("resultCount").textContent = `${visibleSpots.length}件`;
+  $("mobileCount").textContent = `(${visibleSpots.length})`;
+
+  if (!visibleSpots.length) {
+    $("spotList").innerHTML = `
+      <div class="empty">
+        <span class="empty-icon">⌕</span>
+        <strong>${SPOTS.length ? "条件に合うスポットがありません" : "スポットがまだ登録されていません"}</strong>
+        <br>
+        ${SPOTS.length
+          ? "キーワードやカテゴリを変えてみてください。"
+          : "spots.json にデータを追加してください。"}
+        ${SPOTS.length
+          ? '<br><button type="button" data-reset>絞り込みをリセット</button>'
+          : ""}
+      </div>
+    `;
+    return;
+  }
+
+  $("spotList").innerHTML = visibleSpots.map(spot => {
+    const info = categoryInfo(spot);
+    const distance = distanceLabel(spot);
+
+    return `
+      <article
+        class="card ${spot.id === selectedId ? "selected" : ""}"
+        data-card="${spot.id}"
+      >
+        <button
+          type="button"
+          class="spot-select"
+          data-spot="${spot.id}"
+          aria-label="${esc(spot.name)}の詳細を表示"
+          aria-pressed="${spot.id === selectedId}"
+        >
+          <div class="card-top">
+            <span
+              class="category-tag"
+              style="--category-color:${info.color}"
+            >
+              ${info.icon} ${info.label}
+            </span>
+            <span class="distance">${esc(distance)}</span>
+          </div>
+
+          <h3 class="card-name">${esc(spot.name)}</h3>
+
+          <div class="card-dates">
+            <span class="date-chip">${esc(dateRange(spot))}</span>
+            ${stateBadge(spot)}
+          </div>
+
+          <p class="card-address">
+            📍 ${esc(spot.address || "住所の記載なし")}
+          </p>
+
+          <p class="card-description">
+            ${esc(spot.description || "詳細情報はまだ登録されていません。")}
+          </p>
+        </button>
+
+        <div class="card-bottom">
+          <span class="card-hint">
+            ${hasLocation(spot) ? "選択して詳細を見る ↗" : "位置情報なし · 詳細は確認できます"}
+          </span>
+          <a
+            class="map-link"
+            href="${esc(googleUrl(spot))}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="${esc(spot.name)}をGoogleマップで開く"
+          >Googleマップ ↗</a>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+/* ==========================================
+   詳細パネル
+========================================== */
+function renderDetail() {
+  const spot = SPOTS.find(s => s.id === selectedId);
+
+  $("detail").hidden = !spot;
+  $("mapPanel").classList.toggle("has-detail", Boolean(spot));
+
+  if (!spot) {
+    $("detail").innerHTML = "";
+    return;
+  }
+
+  const info = categoryInfo(spot);
+  const phoneNumber = spot.phone.replace(/[^\d+*#,;]/g, "");
+  const phone = phoneNumber
+    ? `<a href="tel:${esc(phoneNumber)}">${esc(spot.phone)}</a>`
+    : esc(spot.phone || "電話番号の記載なし");
+
+  $("detail").innerHTML = `
+    <div class="detail-head">
+      <div>
+        <span
+          class="category-tag"
+          style="--category-color:${info.color}"
+        >${info.icon} ${info.label}</span>
+        <h2 class="detail-title">${esc(spot.name)}</h2>
+      </div>
+
+      <button
+        type="button"
+        class="close"
+        id="closeDetail"
+        aria-label="詳細を閉じる"
+      >×</button>
+    </div>
+
+    <div class="detail-body">
+      <div class="card-dates">
+        <span class="date-chip">${esc(dateRange(spot))}</span>
+        ${stateBadge(spot)}
+      </div>
+
+      <div class="detail-meta">
+        <span aria-hidden="true">📍</span>
+        <span>${esc(spot.address || "住所の記載なし")}</span>
+
+        <span aria-hidden="true">☎</span>
+        <span>${phone}</span>
+      </div>
+
+      ${!hasLocation(spot)
+        ? '<p class="card-address">※ このスポットには地図座標が登録されていません。</p>'
+        : ""}
+
+      <p class="detail-description">${esc(
+        spot.description || "詳細情報はまだ登録されていません。"
+      )}</p>
+    </div>
+
+    <div class="detail-actions">
+      <a
+        href="${esc(googleUrl(spot))}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Googleマップ ↗</a>
+
+      <a
+        href="${esc(appleUrl(spot))}"
+        class="secondary"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Appleマップ ↗</a>
+    </div>
+  `;
+
+  $("closeDetail").addEventListener("click", closeDetail);
+}
+
+function setMode(mode) {
+  $("app").dataset.mode = mode;
+
+  document.querySelectorAll(".mobile-tabs button").forEach(button => {
+    const active = button.dataset.mode === mode;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+
+  requestAnimationFrame(() => {
+    if (map) map.invalidateSize();
+  });
+}
+
+function selectSpot(id, source = "list") {
+  const spot = SPOTS.find(s => s.id === id);
+  if (!spot) return;
+
+  selectedId = id;
+
+  if (window.matchMedia("(max-width: 760px)").matches) {
+    setMode("map");
+  }
+
+  renderList();
+  renderMarkers();
+  renderDetail();
+
+  if (map && hasLocation(spot)) {
+    requestAnimationFrame(() => {
+      map.invalidateSize();
+
+      // 詳細パネルが左下に出るため、ピンを少し上側に配置する
+      const zoom = 15;
+      const point = map.project([spot.lat, spot.lng], zoom);
+      const shift = Math.min(map.getSize().y * .17, 100);
+      const center = map.unproject(
+        point.add(L.point(0, shift)),
+        zoom
+      );
+
+      map.flyTo(center, zoom, {
+        animate: !reducedMotion,
+        duration: .6
+      });
+    });
+  }
+
+  if (source === "marker") {
+    const card = document.querySelector(`[data-card="${id}"]`);
+    if (card) card.scrollIntoView({ block: "nearest" });
+  } else {
+    requestAnimationFrame(() => {
+      $("closeDetail")?.focus({ preventScroll: true });
+    });
+  }
+}
+
+function closeDetail() {
+  const previousId = selectedId;
+  selectedId = null;
+
+  renderList();
+  renderMarkers();
+  renderDetail();
+
+  document.querySelector(`[data-spot="${previousId}"]`)
+    ?.focus({ preventScroll: true });
+}
+
+function render({ fit = false, resetScroll = false } = {}) {
+  visibleSpots = getFilteredSpots();
+
+  if (!visibleSpots.some(s => s.id === selectedId)) {
+    selectedId = null;
+  }
+
+  renderFilters();
+  renderList();
+  renderMarkers();
+  renderDetail();
+
+  if (resetScroll) $("spotList").scrollTop = 0;
+  if (fit) fitVisible(false);
+}
+
+function resetFilters() {
+  category = "all";
+  $("search").value = "";
+  $("ongoingOnly").checked = false;
+  $("sort").value = "default";
+  selectedId = null;
+  render({ fit: true, resetScroll: true });
+}
+
+/* ==========================================
+   現在地
+========================================== */
+function locateUser() {
+  if (!navigator.geolocation) {
+    toast("このブラウザは位置情報の取得に対応していません。");
+    return;
+  }
+
+  const button = $("locationButton");
+  button.disabled = true;
+  button.textContent = "取得中…";
+
+  function finish() {
+    button.disabled = false;
+    button.textContent = "◎ 現在地";
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      userLocation = {
+        lat: position.coords.latitude,
+        lng: position.coords.longitude
+      };
+
+      if (map) {
+        if (userMarker) map.removeLayer(userMarker);
+        if (userAccuracy) map.removeLayer(userAccuracy);
+
+        userAccuracy = L.circle(
+          [userLocation.lat, userLocation.lng],
+          {
+            radius: position.coords.accuracy,
+            color: "#3b82f6",
+            weight: 1,
+            opacity: .25,
+            fillOpacity: .06,
+            interactive: false
+          }
+        ).addTo(map);
+
+        userMarker = L.circleMarker(
+          [userLocation.lat, userLocation.lng],
+          {
+            radius: 8,
+            color: "white",
+            weight: 3,
+            fillColor: "#3b82f6",
+            fillOpacity: 1
+          }
+        ).addTo(map);
+
+        userMarker.bindTooltip("現在地");
+      }
+
+      selectedId = null;
+      $("sort").value = "distance";
+      render();
+
+      if (map) {
+        map.flyTo(
+          [userLocation.lat, userLocation.lng],
+          14,
+          { animate: !reducedMotion, duration: .7 }
+        );
+      }
+
+      finish();
+      toast("現在地を取得しました。リストを近い順に並べています。");
+    },
+    error => {
+      finish();
+
+      const messages = {
+        1: "位置情報が許可されていません。ブラウザや公開先の位置情報設定をご確認ください。",
+        2: "現在地を取得できませんでした。端末の位置情報設定をご確認ください。",
+        3: "位置情報の取得がタイムアウトしました。もう一度お試しください。"
+      };
+
+      toast(messages[error.code] || "現在地を取得できませんでした。");
+    },
+    {
+      enableHighAccuracy: false,
+      timeout: 12000,
+      maximumAge: 60000
+    }
+  );
+}
+
+/* ==========================================
+   イベント
+========================================== */
+$("filters").addEventListener("click", event => {
+  const button = event.target.closest("[data-category]");
+  if (!button) return;
+
+  category = button.dataset.category;
+  render({ fit: true, resetScroll: true });
+});
+
+$("search").addEventListener("input", () => {
+  render({ resetScroll: true });
+});
+
+$("ongoingOnly").addEventListener("change", () => {
+  render({ fit: true, resetScroll: true });
+});
+
+$("sort").addEventListener("change", () => {
+  if ($("sort").value === "distance" && !userLocation) {
+    $("sort").value = "default";
+    locateUser();
+    return;
+  }
+
+  render({ resetScroll: true });
+});
+
+$("spotList").addEventListener("click", event => {
+  const reset = event.target.closest("[data-reset]");
+  if (reset) {
+    resetFilters();
+    return;
+  }
+
+  const button = event.target.closest("[data-spot]");
+  if (button) selectSpot(button.dataset.spot, "list");
+});
+
+$("fitButton").addEventListener("click", () => {
+  selectedId = null;
+  renderList();
+  renderMarkers();
+  renderDetail();
+  fitVisible();
+});
+
+$("locationButton").addEventListener("click", locateUser);
+
+document.querySelectorAll(".mobile-tabs button").forEach(button => {
+  button.addEventListener("click", () => setMode(button.dataset.mode));
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && selectedId) closeDetail();
+});
+
+/* ==========================================
+   初期表示
+========================================== */
+$("totalCount").textContent = SPOTS.length;
+
+if (DATA.warning) {
+  $("footerNote").textContent = DATA.warning;
+  $("footerNote").title = DATA.warning;
+}
+
+render();
+
+requestAnimationFrame(() => {
+  if (map) {
+    map.invalidateSize();
+    fitVisible(false);
+  }
+});
+
+// 開きっぱなしでも開催中表示が古くなりすぎないようにする
+setInterval(() => {
+  render();
+}, 60000);
+</script>
+</body>
+</html>
