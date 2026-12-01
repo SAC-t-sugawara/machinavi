@@ -1,6 +1,3 @@
-# まちナビ · Streamlit Cloud最小版
-# Streamlit Cloudが自動でインストールするライブラリ
-
-streamlit>=1.28.0
+streamlit>=1.41,<2
 pydeck>=0.8.0
 pandas>=2.0.0
