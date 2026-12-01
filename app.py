@@ -1,444 +1,232 @@
-import streamlit as st
 import json
-import pydeck as pdk
-import os
-from datetime import datetime
+import math
+from datetime import datetime, time
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import streamlit as st
+import streamlit.components.v1 as components
+
 
 # ============================================
 # ページ設定
 # ============================================
 st.set_page_config(
-    page_title="まちナビ · 高岡市",
+    page_title="まちナビ · 高岡",
     page_icon="🗾",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
 
-# ============================================
-# カスタムCSS
-# ============================================
-st.markdown("""
-<style>
-stButton > button {
-    width: 100%;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    padding: 0.25rem 0.5rem;
-    white-space: nowrap;
-    min-height: 2.2rem;
-}
-[data-testid="stHorizontalBlock"] {
-    gap: 0.4rem !important;
-}
-.block-container {
-    padding-top: 1rem;
-    padding-bottom: 1rem;
-    max-width: 100%;
-}
-/* リストカードのホバー効果 */
-.list-card {
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    padding: 12px;
-    margin-bottom: 8px;
-    background: #fafafa;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-.list-card:hover {
-    border-color: #3b82f6;
-    background: #eff6ff;
-    transform: translateX(4px);
-}
-.list-card.active {
-    border-color: #3b82f6;
-    background: #dbeafe;
-    border-width: 2px;
-}
-/* リストエリアのスクロール */
-.list-container {
-    max-height: 600px;
-    overflow-y: auto;
-    padding-right: 8px;
-}
-/* 日付バッジ */
-.date-badge {
-    display: inline-block;
-    background: #fee2e2;
-    color: #991b1b;
-    padding: 2px 8px;
-    border-radius: 12px;
-    font-size: 0.75em;
-    font-weight: 600;
-    margin-right: 4px;
-}
-.date-badge.ongoing {
-    background: #dcfce7;
-    color: #166534;
-}
-</style>
-""", unsafe_allow_html=True)
+BASE_DIR = Path(__file__).resolve().parent
+JST = ZoneInfo("Asia/Tokyo")
+
 
 # ============================================
-# カテゴリ定義
+# Streamlit側の余白・スクロールをなくす
+# ※内部UI側でリスト・詳細のスクロールを制御
 # ============================================
-CATEGORIES = {
-    "all":       {"label": "すべて",   "icon": "📋", "pin": "📍", "color": [128, 128, 128]},
-    "event":     {"label": "イベント", "icon": "🎪", "pin": "🎪", "color": [234,  88,  72]},
-    "childcare": {"label": "子育て",   "icon": "🍼", "pin": "🍼", "color": [ 59, 130, 246]},
-    "life":      {"label": "暮らし",   "icon": "🏠", "pin": "🏠", "color": [ 34, 197,  94]},
-    "disaster":  {"label": "災",     "icon": "🚨", "pin": "🚨", "color": [239,  68,  68]},
-}
+st.markdown(
+    """
+    <style>
+    html, body {
+        margin: 0;
+        overflow: hidden !important;
+    }
 
-def get_color(category: str) -> list:
-    return CATEGORIES.get(category, CATEGORIES["all"])["color"]
+    [data-testid="stHeader"] {
+        display: none;
+    }
 
-def get_pin(category: str) -> str:
-    return CATEGORIES.get(category, CATEGORIES["all"])["pin"]
+    [data-testid="stAppViewContainer"],
+    [data-testid="stMain"] {
+        height: 100dvh;
+        overflow: hidden !important;
+    }
+
+    .block-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+
+    .st-key-machinavi {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .st-key-machinavi iframe {
+        display: block;
+        width: 100% !important;
+        height: 100dvh !important;
+        border: 0 !important;
+    }
+
+    footer {
+        display: none;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 
 # ============================================
 # データ読み込み
 # ============================================
-@st.cache_data
+@st.cache_data(ttl=60)
 def load_spots():
-    paths_to_try = [os.path.join("data", "spots.json"), "spots.json"]
-    for p in paths_to_try:
-        if os.path.exists(p):
-            try:
-                with open(p, "r", encoding="utf-8") as f:
-                    data = json.load(f)
-                    if isinstance(data, dict) and "spots" in data:
-                        return data["spots"]
-                    elif isinstance(data, list):
-                        return data
-            except Exception:
-                pass
-    return []
+    paths = [
+        BASE_DIR / "data" / "spots.json",
+        BASE_DIR / "spots.json",
+    ]
+    errors = []
 
-spots = load_spots()
+    for path in paths:
+        if not path.exists():
+            continue
 
-# ============================================
-# 日付整形
-# ============================================
-def format_date_range(valid_from, valid_until):
-    """ISO日付を「12/5(土)〜12/6(日)」形式に変換"""
-    if not valid_from or not valid_until:
-        return "日時未定"
-    try:
-        d1 = datetime.fromisoformat(valid_from.replace("Z", "+00:00").replace("+00:00", ""))
-        d2 = datetime.fromisoformat(valid_until.replace("Z", "+00:00").replace("+00:00", ""))
-        wd = ["月", "火", "水", "木", "金", "土", "日"]
-        s1 = f"{d1.month}/{d1.day}({wd[d1.weekday()]}"
-        s2 = f"{d2.month}/{d2.day}({wd[d2.weekday()]}"
-        if d1.date() == d2.date():
-            return s1 + ")"
-        return f"{s1})〜{s2})"
-    except Exception:
-        return "日時未定"
+        try:
+            with path.open("r", encoding="utf-8") as f:
+                data = json.load(f)
 
-def is_ongoing(valid_from, valid_until):
-    """現在開催中かチェック"""
-    try:
-        now = datetime.now()
-        d1 = datetime.fromisoformat(valid_from.replace("Z", "+00:00").replace("+00:00", ""))
-        d2 = datetime.fromisoformat(valid_until.replace("Z", "+00:00").replace("+00:00", ""))
-        return d1 <= now <= d2
-    except Exception:
-        return False
+            if isinstance(data, dict):
+                data = data.get("spots")
 
-# ============================================
-# ヘッダー
-# ============================================
-st.title("🗾 まちナビ · 高岡")
-st.caption("日常の「どこ行く？」を解決する地域イベント＆生活インフラマップ")
-st.caption(f"📊 読み込み済みータ: {len(spots)}件")
+            if not isinstance(data, list):
+                errors.append(f"{path.name} のデータ形式を確認してください。")
+                continue
 
-# ============================================
-# カテゴリフィルター
-# ============================================
-st.subheader("カテゴリで絞り込み:")
-cols = st.columns(5)
-selected_category = "all"
-for i, (key, info) in enumerate(CATEGORIES.items()):
-    with cols[i]:
-        if st.button(f"{info['icon']} {info['label']}", key=f"cat_{key}", use_container_width=True):
-            selected_category = key
+            records = [item for item in data if isinstance(item, dict)]
 
-if selected_category == "all":
-    filtered = spots
-else:
-    filtered = [s for s in spots if s.get("category") == selected_category]
+            warning = ""
+            if len(records) != len(data):
+                warning = "一部のデータは形式が不正なため表示していません。"
 
-# ============================================
-# 現在地
-# ============================================
-loc_html = """
-<script>
-(function(){
-    if (!navigator.geolocation) return;
-    navigator.geolocation.getCurrentPosition(
-        function(pos) {
-            const data = {lat: pos.coords.latitude, lng: pos.coords.longitude};
-            window.parent.postMessage({type: "streamlit:setComponentValue", value: data}, "*");
-        },
-        function() {
-            window.parent.postMessage({type: "streamlit:setComponentValue", value: null}, "*");
-        }
-    );
-})();
-</script>
-"""
-import streamlit.components.v1 as components
-loc_result = components.html(loc_html, height=0)
+            return records, warning
 
-if "user_location" not in st.session_state:
-    st.session_state.user_location = None
-if "selected_spot" not in st.session_state:
-    st.session_state.selected_spot = None
+        except (OSError, ValueError):
+            errors.append(f"{path.name} を読み込めませんでした。")
 
-if st.button("📍 現在地を中心に", use_container_width=False, type="secondary"):
-    st.session_state.recenter = True
-    st.rerun()
-
-# ============================================
-# 地図中心の決定（選択アイテム or 現在地 or デフォルト）
-# ============================================
-DEFAULT_LAT, DEFAULT_LNG, ZOOM = 36.7541, 137.0123, 12
-center_lat, center_lng, zoom = DEFAULT_LAT, DEFAULT_LNG, ZOOM
-
-# リストで選択された場合
-if st.session_state.get("selected_spot"):
-    loc = st.session_state.selected_spot.get("location", {})
-    center_lat = loc.get("lat", DEFAULT_LAT)
-    center_lng = loc.get("lng", DEFAULT_LNG)
-    zoom = 15
-# 現在地ボタンが押された場合
-elif st.session_state.get("recenter"):
-    if loc_result and isinstance(loc_result, dict) and loc_result.get("lat"):
-        center_lat = loc_result["lat"]
-        center_lng = loc_result["lng"]
-        zoom = 14
-        st.session_state.user_location = loc_result
-        st.session_state.recenter = False
-        st.success(f"現在地を取得しました: {center_lat:.4f}, {center_lng:.4f}")
-    else:
-        st.warning("位置情報を取得できませんでした。ブラウザの位置情報許可を確認してください。")
-        st.session_state.recenter = False
-
-# ============================================
-# レイヤーデータ
-# ============================================
-layer_data = []
-for s in filtered:
-    loc = s.get("location", {})
-    cat = s.get("category", "")
-    c = get_color(cat)
-    is_sel = st.session_state.selected_spot and st.session_state.selected_spot.get("id") == s.get("id")
-    layer_data.append({
-        "lat": loc.get("lat", DEFAULT_LAT),
-        "lng": loc.get("lng", DEFAULT_LNG),
-        "name": s.get("name", ""),
-        "category": cat,
-        "category_label": CATEGORIES.get(cat, {}).get("label", ""),
-        "pin": get_pin(cat),
-        "address": s.get("address", ""),
-        "phone": s.get("phone", "") or "-",
-        "description": s.get("description", "")[:80] + "..." if len(s.get("description", "")) > 80 else s.get("description", ""),
-        "date_range": format_date_range(s.get("valid_from"), s.get("valid_until")),
-        "ongoing": is_ongoing(s.get("valid_from"), s.get("valid_until")),
-        "color_r": c[0], "color_g": c[1], "color_b": c[2],
-        "radius": 18 if is_sel else 14,  # 選択中は大きく
-        "stroke_w": 3 if is_sel else 2,  # 選択中は枠太く
-    })
-
-# ============================================
-# メイン: 2カラム（左: 地図, 右: リスト）
-# ============================================
-left_col, right_col = st.columns([3, 2])
-
-# ---------- 左: 地図 ----------
-with left_col:
-    circle_layer = pdk.Layer(
-        "ScatterplotLayer",
-        data=layer_data,
-        get_position=["lng", "lat"],
-        get_fill_color=["color_r", "color_g", "color_b", 230],
-        get_line_color=[255, 255, 255],
-        line_width_min_pixels="stroke_w",
-        radius_min_pixels="radius",
-        radius_max_pixels="radius",
-        stroked=True,
-        filled=True,
-        pickable=True,
-        opacity=1.0,
+    warning = (
+        " ".join(errors)
+        if errors
+        else "data/spots.json または spots.json を配置してください。"
     )
-    icon_layer = pdk.Layer(
-        "TextLayer",
-        data=layer_data,
-        get_position=["lng", "lat"],
-        get_text="pin",
-        get_size=11,
-        get_color=[255, 255, 255],
-        get_text_anchor="middle",
-        get_alignment_baseline="center",
-        billboard=True,
-        pickable=False,
-    )
-    layers = [circle_layer, icon_layer]
+    return [], warning
 
-    if st.session_state.user_location:
-        ul = st.session_state.user_location
-        user_layer = pdk.Layer(
-            "ScatterplotLayer",
-            data=[{"lat": ul["lat"], "lng": ul["lng"]}],
-            get_position=["lng", "lat"],
-            get_fill_color=[0, 120, 255, 220],
-            get_line_color=[255, 255, 255],
-            line_width_min_pixels=2,
-            radius_min_pixels=12,
-            radius_max_pixels=12,
-            stroked=True,
-            filled=True,
-            pickable=False,
-        )
-        layers.append(user_layer)
 
-    tooltip = {
-        "html": """
-        <div style="font-family: -apple-system, sans-serif; padding: 10px; min-width: 200px;">
-            <div style="font-size: 1.15em; font-weight: bold; color: #222; margin-bottom: 6px;">
-                {pin} {name}
-            </div>
-            <div style="font-size: 0.8em; color: #666; margin-bottom: 8px;">
-                🏷️ {category_label} · 📅 {date_range}
-            </div>
-            <div style="font-size: 0.9em; color: #444; line-height: 1.5; margin-bottom: 8px;">
-                {description}
-            </div>
-            <div style="font-size: 0.8em; color: #888; line-height: 1.6;">
-                📍 {address}<br/>
-                📞 {phone}
-            </div>
-        </div>
-        """,
-        "style": {
-            "backgroundColor": "#fff",
-            "borderRadius": "10px",
-            "boxShadow": "0 4px 12px rgba(0,0,0,0.15)",
-            "border": "none",
-        }
-    }
+def text(value):
+    return "" if value is None else str(value)
 
-    st.pydeck_chart(
-        pdk.Deck(
-            map_style="road",
-            initial_view_state=pdk.ViewState(
-                latitude=center_lat,
-                longitude=center_lng,
-                zoom=zoom,
-                pitch=0,
+
+def valid_coordinates(location):
+    """不正な座標をデフォルト位置に置き換えず、位置なしとして扱う。"""
+    if not isinstance(location, dict):
+        return None, None
+
+    try:
+        raw_lat = location.get("lat")
+        raw_lng = location.get("lng")
+
+        if isinstance(raw_lat, bool) or isinstance(raw_lng, bool):
+            return None, None
+
+        lat = float(raw_lat)
+        lng = float(raw_lng)
+
+        if (
+            math.isfinite(lat)
+            and math.isfinite(lng)
+            and -90 <= lat <= 90
+            and -180 <= lng <= 180
+        ):
+            return lat, lng
+
+    except (TypeError, ValueError):
+        pass
+
+    return None, None
+
+
+def date_to_ms(value, *, end_of_day=False):
+    """
+    タイムゾーンなしの日時は日本時間として扱う。
+    終了日が日付だけの場合は、その日の終わりまで有効。
+    """
+    if not value:
+        return None
+
+    try:
+        raw = str(value).strip()
+
+        if len(raw) == 10:
+            day = datetime.strptime(raw, "%Y-%m-%d").date()
+            clock = time.max if end_of_day else time.min
+            dt = datetime.combine(day, clock, tzinfo=JST)
+        else:
+            dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=JST)
+
+        return int(dt.timestamp() * 1000)
+
+    except (ValueError, TypeError, OverflowError, OSError):
+        return None
+
+
+spots, warning = load_spots()
+
+normalized = []
+
+for index, spot in enumerate(spots):
+    lat, lng = valid_coordinates(spot.get("location"))
+
+    normalized.append(
+        {
+            # 元データのIDが重複・未設定でもUIが壊れない内部ID
+            "id": f"spot-{index}",
+            "name": text(spot.get("name")).strip() or "名称未設定",
+            "category": text(spot.get("category")).strip(),
+            "address": text(spot.get("address")),
+            "description": text(spot.get("description")),
+            "phone": text(spot.get("phone")),
+            "lat": lat,
+            "lng": lng,
+            "fromMs": date_to_ms(spot.get("valid_from")),
+            "untilMs": date_to_ms(
+                spot.get("valid_until"),
+                end_of_day=True,
             ),
-            layers=layers,
-            tooltip=tooltip,
-        ),
-        use_container_width=True,
+        }
     )
 
-# ---------- 右: リスト ----------
-with right_col:
-    st.markdown(f"### 📍 表示中: {len(filtered)}件")
+payload = {
+    "spots": normalized,
+    "warning": warning,
+}
 
-    if not filtered:
-        st.info("該当するスポットがありません。カテゴリフィルターを確認してください。")
-    else:
-        for s in filtered:
-            loc = s.get("location", {})
-            lat, lng = loc.get("lat", ""), loc.get("lng", "")
-            gmap_url = f"https://www.google.com/maps/search/?api=1&query={lat},{lng}"
-            cat_info = CATEGORIES.get(s.get("category", ""), CATEGORIES["all"])
-            date_str = format_date_range(s.get("valid_from"), s.get("valid_until"))
-            ongoing = is_ongoing(s.get("valid_from"), s.get("valid_until"))
-            ongoing_badge = "<span class='date-badge ongoing'>🟢 開催中</span>" if ongoing else ""
-            is_selected = st.session_state.selected_spot and st.session_state.selected_spot.get("id") == s.get("id")
-            active_class = "active" if is_selected else ""
+# </script> 等によるHTMLへの割り込みを防ぐ
+payload_json = (
+    json.dumps(payload, ensure_ascii=False, allow_nan=False)
+    .replace("<", "\\u003c")
+    .replace(">", "\\u003e")
+    .replace("&", "\\u0026")
+    .replace("\u2028", "\\u2028")
+    .replace("\u2029", "\\u2029")
+)
 
-            # カードクリックで地図中心を移動
-            card_key = f"card_{s.get('id', '')}"
-            if st.button(
-                f"{cat_info['pin']} {s.get('name', '')}",
-                key=card_key,
-                use_container_width=True,
-                type="secondary" if not is_selected else "primary",
-            ):
-                st.session_state.selected_spot = s
-                st.rerun()
+ui_path = BASE_DIR / "ui.html"
 
-            st.markdown(f"""
-            <div class="list-card {active_class}">
-                <div style="font-size: 0.85em; margin-bottom: 4px;">
-                    <span class="date-badge">📅 {date_str}</span>{ongoing_badge}
-                </div>
-                <div style="font-size: 0.85em; color: #555; margin-bottom: 4px;">
-                    🏷️ {cat_info['label']} · 📍 {s.get('address', '')}
-                </div>
-                <div style="font-size: 0.8em; color: #666;">
-                    {s.get('description', '')[:60]}{"..." if len(s.get('description', '')) > 60 else ""}
-                </div>
-            </div>
-            """, unsafe_allow_html=True)
+if not ui_path.exists():
+    st.error("app.py と同じ場所に ui.html を配置してください。")
+    st.stop()
 
-            # 詳細ボタン
-            b1, b2 = st.columns(2)
-            with b1:
-                st.link_button("🗺️ Googleマップ", gmap_url, use_container_width=True)
-            with b2:
-                if st.button("🔍 詳細を見る", key=f"detail_{s.get('id', '')}", use_container_width=True):
-                    st.session_state.selected_spot = s
-                    st.rerun()
-            st.divider()
+html = ui_path.read_text(encoding="utf-8")
+html = html.replace("__APP_DATA__", payload_json)
 
-# ============================================
-# 選択中スポットの詳細パネル（下部）
-# ============================================
-if st.session_state.selected_spot:
-    s = st.session_state.selected_spot
-    loc = s.get("location", {})
-    lat, lng = loc.get("lat", ""), loc.get("lng", "")
-    gmap_url = f"https://www.google.com/maps/search/?api=1&query={lat},{lng}"
-    amap_url = f"https://maps.apple.com/?q={lat},{lng}"
-    cat_info = CATEGORIES.get(s.get("category", ""), CATEGORIES["all"])
-    date_str = format_date_range(s.get("valid_from"), s.get("valid_until"))
-    ongoing = is_ongoing(s.get("valid_from"), s.get("valid_until"))
-    ongoing_text = "🟢 現在開催中" if ongoing else ""
-
-    st.divider()
-    st.markdown(f"## {cat_info['pin']} {s.get('name', '')}")
-    if ongoing_text:
-        st.success(ongoing_text)
-
-    c1, c2, c3 = st.columns(3)
-    with c1:
-        st.markdown(f"**🏷️ カテゴリ:** {cat_info['label']}")
-    with c2:
-        st.markdown(f"**📅 開催期間:** {date_str}")
-    with c3:
-        st.markdown(f"**📞 電話:** {s.get('phone') or '-'}")
-
-    st.markdown(f"**📍 住所:** {s.get('address', '')}")
-    st.markdown(f"**📝 詳細:** {s.get('description', '')}")
-
-    b1, b2, b3 = st.columns(3)
-    with b1:
-        st.link_button("🗺️ Googleマップで開く", gmap_url, use_container_width=True)
-    with b2:
-        st.link_button("🍎 Appleマップで開く", amap_url, use_container_width=True)
-    with b3:
-        if st.button("❌ 閉じる", use_container_width=True):
-            st.session_state.selected_spot = None
-            st.rerun()
-
-# ============================================
-# フッター
-# ============================================
-st.divider()
-st.caption("まちナビ · 高岡市モデル · Phase 1 · Streamlit Cloud無料公開中")
+with st.container(key="machinavi"):
+    components.html(
+        html,
+        height=900,  # 実際の高さはCSSの100dvhで追従
+        scrolling=False,
+    )
