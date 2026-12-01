@@ -1208,6 +1208,224 @@ a {
     gap: 8px;
   }
 }
+/* ==========================================
+   読みやすさ改善
+========================================== */
+
+/* PCはリストの幅も少し広げる */
+@media (min-width: 1101px) {
+  .workspace {
+    grid-template-columns:
+      minmax(0, 1fr)
+      clamp(380px, 30vw, 440px);
+  }
+}
+
+/* ヘッダー */
+.brand h1 {
+  font-size: 25px;
+}
+
+.brand h1 span {
+  font-size: 20px;
+}
+
+.brand p,
+.city-label,
+.data-label {
+  font-size: 12px;
+}
+
+/* 検索・フィルター */
+.search input {
+  font-size: 15px;
+}
+
+.filter {
+  min-height: 42px;
+  font-size: 14px;
+}
+
+.filter-count {
+  font-size: 12px;
+}
+
+.ongoing-filter {
+  font-size: 13px;
+}
+
+/* 地図上の操作 */
+.map-label {
+  font-size: 13px;
+}
+
+.map-label small {
+  font-size: 11px;
+}
+
+.tool {
+  min-height: 40px;
+  font-size: 13px;
+}
+
+/* リスト見出し */
+.list-heading h2 {
+  font-size: 17px;
+}
+
+.list-heading p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.sort {
+  max-width: 120px;
+  font-size: 12px;
+  padding: 7px 8px;
+}
+
+/* カード */
+.spot-select {
+  padding: 16px 16px 12px;
+}
+
+.category-tag,
+.distance {
+  font-size: 12px;
+}
+
+.card-name {
+  margin-bottom: 10px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.date-chip,
+.state-chip {
+  font-size: 12px;
+  padding: 4px 7px;
+}
+
+.card-address {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.card-description {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.card-bottom {
+  padding: 0 16px 14px;
+  font-size: 12px;
+}
+
+.source-link,
+.map-link {
+  min-height: 34px;
+  padding: 7px 9px;
+  font-size: 12px;
+}
+
+/* 詳細：既存のID指定CSSも上書きする */
+#detail .category-tag {
+  font-size: 12px;
+}
+
+#detail .detail-title {
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+#detail .detail-meta {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+#detail .card-address {
+  font-size: 12px;
+  white-space: normal;
+}
+
+#detail .detail-description {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+#detail .detail-source > a,
+#detail .detail-source .source-action-text strong {
+  font-size: 14px;
+}
+
+#detail .detail-source .source-action-text small {
+  font-size: 12px;
+}
+
+#detail .detail-source > a {
+  min-height: 48px;
+}
+
+#detail .detail-navigation > a.detail-map-button {
+  min-height: 44px;
+  font-size: 13px;
+}
+
+#detail .close {
+  width: 34px;
+  height: 34px;
+  font-size: 22px;
+}
+
+/* スマホも本文は小さくしない */
+@media (max-width: 760px) {
+  .brand h1 {
+    font-size: 21px;
+  }
+
+  .brand h1 span {
+    font-size: 16px;
+  }
+
+  .brand p {
+    font-size: 10px;
+  }
+
+  .data-label {
+    font-size: 11px;
+  }
+
+  /* iPhone等で入力時に拡大されにくいサイズ */
+  .search input {
+    font-size: 16px;
+  }
+
+  .filter {
+    min-height: 36px;
+    font-size: 13px;
+  }
+
+  .ongoing-filter {
+    font-size: 12px;
+  }
+
+  .mobile-tabs button {
+    font-size: 13px;
+  }
+
+  .map-label {
+    font-size: 12px;
+  }
+
+  .tool {
+    min-height: 36px;
+    font-size: 12px;
+  }
+
+  #detail .detail-title {
+    font-size: 18px;
+  }
+}
 </style>
 </head>
 
@@ -1392,6 +1610,14 @@ function isOngoing(spot) {
     spot.untilMs !== null &&
     spot.fromMs <= now &&
     now <= spot.untilMs
+  );
+}
+
+function isExpired(spot, now = Date.now()) {
+  // 終了日時が不明な情報は、自動で終了扱いにしない
+  return (
+    Number.isFinite(spot.untilMs) &&
+    spot.untilMs < now
   );
 }
 
@@ -1633,10 +1859,16 @@ function fitVisible(showMessage = true) {
    フィルターと並び替え
 ========================================== */
 function renderFilters() {
+  const now = Date.now();
+  const activeSpots = SPOTS.filter(spot => !isExpired(spot, now));
+
+  // ヘッダーのスポット数も終了分を除く
+  $("totalCount").textContent = activeSpots.length;
+
   $("filters").innerHTML = Object.entries(CATEGORIES).map(([key, info]) => {
     const count = key === "all"
-      ? SPOTS.length
-      : SPOTS.filter(s => s.category === key).length;
+      ? activeSpots.length
+      : activeSpots.filter(s => s.category === key).length;
 
     return `
       <button
@@ -1654,16 +1886,26 @@ function renderFilters() {
 }
 
 function getFilteredSpots() {
+  const now = Date.now();
   const query = $("search").value.trim().toLocaleLowerCase("ja");
   const ongoingOnly = $("ongoingOnly").checked;
 
   const result = SPOTS.filter(spot => {
-    if (category !== "all" && spot.category !== category) return false;
-    if (ongoingOnly && !isOngoing(spot)) return false;
+    // 終了した情報は、通常表示から除外
+    if (isExpired(spot, now)) return false;
 
-    const searchable =
-      `${spot.name} ${spot.address} ${spot.description} ${categoryInfo(spot).label}`
-      .toLocaleLowerCase("ja");
+    if (category !== "all" && spot.category !== category) {
+      return false;
+    }
+
+    if (ongoingOnly && !isOngoing(spot)) {
+      return false;
+    }
+
+    const searchable = (
+      `${spot.name} ${spot.address} ` +
+      `${spot.description} ${categoryInfo(spot).label}`
+    ).toLocaleLowerCase("ja");
 
     return !query || searchable.includes(query);
   });
@@ -1672,16 +1914,20 @@ function getFilteredSpots() {
 
   if (sort === "name") {
     result.sort((a, b) => a.name.localeCompare(b.name, "ja"));
+
   } else if (sort === "date") {
     result.sort((a, b) => {
       const aTime = a.fromMs ?? Infinity;
       const bTime = b.fromMs ?? Infinity;
+
       return aTime === bTime ? 0 : aTime - bTime;
     });
+
   } else if (sort === "distance" && userLocation) {
     result.sort((a, b) => {
       const da = distanceKm(a);
       const db = distanceKm(b);
+
       return da === db ? 0 : da - db;
     });
   }
@@ -2113,8 +2359,6 @@ document.addEventListener("keydown", event => {
 /* ==========================================
    初期表示
 ========================================== */
-$("totalCount").textContent = SPOTS.length;
-
 if (DATA.warning) {
   $("footerNote").textContent = DATA.warning;
   $("footerNote").title = DATA.warning;
