@@ -1,310 +1,311 @@
-"""
-まちナビ · Streamlit Cloud最小版
-GitHub + Streamlit Cloud で無料公開するための構成
-
-データ新方法:
-    1. GitHub上の data/spots.json を編集
-    2. 自動的にStreamlit Cloudが再デプロイ
-    3. 地図が更新される
-
-ローカルでの確認:
-    streamlit run app.py
-"""
-
-import json
-from pathlib import Path
-from datetime import datetime
-
 import streamlit as st
-import pandas as pd
+import json
 import pydeck as pdk
+import os
 
-
-# ============================================================
+# ============================================
 # ページ設定
-# ============================================================
+# ============================================
 st.set_page_config(
     page_title="まちナビ · 高岡市",
     page_icon="🗾",
     layout="wide",
-    initial_sidebar_state="collapsed"
+    initial_sidebar_state="collapsed",
 )
 
-
-# ============================================================
-# カテゴリ設定（4ジャンル）
-# ============================================================
-CATEGORY_CONFIG = {
-    "event": {
-        "label": "🎪 イベント",
-        "color": [255, 112, 67],
-        "bg": "#fff3e0",
-        "text": "#e65100"
-    },
-    "childcare": {
-        "label": "🍼 子育て",
-        "color": [124, 179, 66],
-        "bg": "#f1f8e9",
-        "text": "#33691e"
-    },
-    "life": {
-        "label": "🏠 暮らし",
-        "color": [92, 107, 192],
-        "bg": "#e8eaf6",
-        "text": "#283593"
-    },
-    "disaster": {
-        "label": "🚨 防災",
-        "color": [211, 47, 47],
-        "bg": "#ffebee",
-        "text": "#b71c1c"
-    }
-}
-
-
-# ============================================================
-# データ読み込み（GitHub上のJSONファイルから）
-# ============================================================
-@st.cache_data(ttl=60)
-def load_data():
-    """data/spots.json を読み込む"""
-    data_path = Path(__file__).parent / "data" / "spots.json"
-    if not data_path.exists():
-        st.error("❌ data/spots.json が見つかりません。")
-        st.stop()
-
-    with open(data_path, "r", encoding="utf-8") as f:
-        return json.load(f)
-
-
-data = load_data()
-spots = data.get("spots", [])
-
-# 現在時刻（有効期間の判定用）
-now = datetime.now()
-
-
-# ============================================================
-# ヘッダー
-# ============================================================
+# ============================================
+# カスタムCSS（スマホ対応）
+# ============================================
 st.markdown("""
 <style>
-.main-header {
-    font-size: clamp(1.5rem, 4vw, 2rem);
-    font-weight: 700;
-    color: #e65100;
-    margin-bottom: 0.2rem;
-}
-.sub-header {
+stButton > button {
+    width: 100%;
+    border-radius: 20px;
     font-size: 0.9rem;
-    color: #5a6570;
-    margin-bottom: 1rem;
 }
-.spot-card {
-    background: #fff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 1rem;
-    margin-bottom: 0.75rem;
-}
-.spot-name {
-    font-weight: 700;
-    font-size: 1rem;
-    color: #1a1a1a;
-    margin-bottom: 0.2rem;
-}
-.spot-desc {
-    font-size: 0.82rem;
-    color: #5a6570;
-    line-height: 1.5;
-}
-.spot-phone {
-    font-size: 0.8rem;
-    color: #0d7377;
-    font-weight: 600;
-    margin-top: 0.3rem;
-}
-.badge {
-    display: inline-block;
-    font-size: 0.7rem;
-    font-weight: 700;
-    padding: 0.2em 0.7em;
-    border-radius: 6px;
-    color: #fff;
-    margin-right: 0.4em;
-    margin-bottom: 0.3em;
+.block-container {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    max-width: 100%;
 }
 </style>
 """, unsafe_allow_html=True)
 
-st.markdown('<div class="main-header">🗾 まちナビ · 高岡市</div>', unsafe_allow_html=True)
-st.markdown('<div class="sub-header">日常の「どこ行く？」を解決する地域イベント＆生活インフラマップ</div>', unsafe_allow_html=True)
+# ============================================
+# データ読み込み
+# ============================================
+@st.cache_data
+def load_spots():
+    json_path = os.path.join("data", "spots.json")
+    if os.path.exists(json_path):
+        with open(json_path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    alt_path = "spots.json"
+    if os.path.exists(alt_path):
+        with open(alt_path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return []
 
+spots = load_spots()
 
-# ============================================================
-# カテゴリフィルタ
-# ============================================================
-st.markdown("**カテゴリで絞り込み:**")
+# ============================================
+# カテゴリ定義（絵文字アイコン付き）
+# ============================================
+CATEGORIES = {
+    "all":       {"label": "すべて",   "icon": "📋", "pin": "📍", "color": [128, 128, 128]},
+    "event":     {"label": "イベント", "icon": "🎪", "pin": "🎪", "color": [234,  88,  72]},
+    "childcare": {"label": "子育て",   "icon": "🍼", "pin": "🍼", "color": [ 59, 130, 246]},
+    "life":      {"label": "暮らし",   "icon": "🏠", "pin": "🏠", "color": [ 34, 197,  94]},
+    "disaster":  {"label": "防災",     "icon": "🚨", "pin": "🚨", "color": [239,  68,  68]},
+}
 
-filter_cols = st.columns(len(CATEGORY_CONFIG) + 1)
+def get_color(category: str) -> list:
+    return CATEGORIES.get(category, CATEGORIES["all"])["color"]
 
-# 「すべて」ボタン
-with filter_cols[0]:
-    all_selected = st.button(
-        f"📋 すべて ({len(spots)})",
-        use_container_width=True,
-        type="primary" if st.session_state.get("filter") in (None, "all") else "secondary"
-    )
-    if all_selected:
-        st.session_state.filter = "all"
+def get_pin(category: str) -> str:
+    return CATEGORIES.get(category, CATEGORIES["all"])["pin"]
 
-# 各カテゴリボタン
-for i, (cat_key, cat_info) in enumerate(CATEGORY_CONFIG.items(), 1):
-    count = len([s for s in spots if s.get("category") == cat_key])
-    with filter_cols[i]:
-        btn_type = "primary" if st.session_state.get("filter") == cat_key else "secondary"
-        if st.button(f"{cat_info['label']} ({count})", use_container_width=True, type=btn_type):
-            st.session_state.filter = cat_key
+# ============================================
+# ヘッダー
+# ============================================
+st.title("🗾 まちナビ · 高岡")
+st.caption("日常の「どこ行く？」を解決する地域イベント＆生活インフラマップ")
 
-selected_filter = st.session_state.get("filter", "all")
-if selected_filter == "all":
+# ============================================
+# カテゴリフィルター
+# ============================================
+st.subheader("カテゴリで絞り込み:")
+
+cols = st.columns(len(CATEGORIES))
+selected_category = "all"
+
+for i, (key, info) in enumerate(CATEGORIES.items()):
+    with cols[i]:
+        if st.button(f"{info["icon"]} {info["label"]}", key=f"cat_{key}", use_container_width=True):
+            selected_category = key
+
+# フィルタ適用
+if selected_category == "all":
     filtered = spots
 else:
-    filtered = [s for s in spots if s.get("category") == selected_filter]
+    filtered = [s for s in spots if s.get("category") == selected_category]
 
+# ============================================
+# 現在地取得（JavaScript）
+# ============================================
+loc_html = """
+<script>
+(function(){
+    if (!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(
+        function(pos) {
+            const data = {lat: pos.coords.latitude, lng: pos.coords.longitude};
+            window.parent.postMessage({type: "streamlit:setComponentValue", value: data}, "*");
+        },
+        function() {
+            window.parent.postMessage({type: "streamlit:setComponentValue", value: null}, "*");
+        }
+    );
+})();
+</script>
+"""
+import streamlit.components.v1 as components
+loc_result = components.html(loc_html, height=0)
 
-# ============================================================
-# 地図表示（PyDeck + OpenStreetMap）
-# ============================================================
-map_data = []
-for spot in filtered:
-    cat = spot.get("category", "")
-    color = CATEGORY_CONFIG.get(cat, {}).get("color", [128, 128, 128])
-    # イベントは大きめのピン
-    radius = 400 if cat == "event" else 280
+if "user_location" not in st.session_state:
+    st.session_state.user_location = None
 
-    map_data.append({
-        "name": spot.get("name", ""),
-        "lat": spot.get("location", {}).get("lat", 36.75),
-        "lng": spot.get("location", {}).get("lng", 137.02),
-        "category": CATEGORY_CONFIG.get(cat, {}).get("label", cat),
-        "color_r": color[0],
-        "color_g": color[1],
-        "color_b": color[2],
-        "radius": radius
+# ============================================
+# 現在地ボタン
+# ============================================
+col1, col2 = st.columns([1, 4])
+with col1:
+    if st.button("📍 現在地を中心に", use_container_width=True, type="secondary"):
+        st.session_state.recenter = True
+        st.rerun()
+
+# ============================================
+# 地図中心・ズームの決定
+# ============================================
+DEFAULT_LAT = 36.7541
+DEFAULT_LNG = 137.0123
+center_lat, center_lng, zoom = DEFAULT_LAT, DEFAULT_LNG, 12
+
+if st.session_state.get("recenter"):
+    if loc_result and isinstance(loc_result, dict) and loc_result.get("lat"):
+        center_lat = loc_result["lat"]
+        center_lng = loc_result["lng"]
+        zoom = 14
+        st.session_state.user_location = loc_result
+        st.session_state.recenter = False
+        st.success(f"現在地を取得しました: {center_lat:.4f}, {center_lng:.4f}")
+    else:
+        st.warning("位置情報を取得できませんでした。ブラウザの位置情報許可を確認してください。")
+        st.session_state.recenter = False
+
+# ============================================
+# レイヤーデータ準備
+# ============================================
+layer_data = []
+for s in filtered:
+    loc = s.get("location", {})
+    cat = s.get("category", "")
+    c = get_color(cat)
+    layer_data.append({
+        "lat": loc.get("lat", DEFAULT_LAT),
+        "lng": loc.get("lng", DEFAULT_LNG),
+        "name": s.get("name", ""),
+        "category": cat,
+        "category_label": CATEGORIES.get(cat, {}).get("label", ""),
+        "pin": get_pin(cat),
+        "address": s.get("address", ""),
+        "phone": s.get("phone", "") or "-",
+        "description": s.get("description", "")[:100] + "..." if len(s.get("description", "")) > 100 else s.get("description", ""),
+        "color_r": c[0], "color_g": c[1], "color_b": c[2],
     })
 
-df = pd.DataFrame(map_data)
+# ============================================
+# 地図レイヤー（ピクセル固定イズの「かわいいピン」）
+# ============================================
 
-if not df.empty:
-    layer = pdk.Layer(
+# ① 色付き丸ピン（下地）— ズームに関係なく14pxで固定
+circle_layer = pdk.Layer(
+    "ScatterplotLayer",
+    data=layer_data,
+    get_position=["lng", "lat"],
+    get_fill_color=["color_r", "color_g", "color_b", 230],
+    get_line_color=[255, 255, 255],
+    line_width_min_pixels=2,
+    radius_min_pixels=14,   # ← ズーム関係なく14px（固定）
+    radius_max_pixels=14,   # ← 最大も14px（固定）
+    stroked=True,
+    filled=True,
+    pickable=True,
+    opacity=1.0,
+)
+
+# ② 絵文字アイコン（丸ピンの中心に重ねる）
+icon_layer = pdk.Layer(
+    "TextLayer",
+    data=layer_data,
+    get_position=["lng", "lat"],
+    get_text="pin",
+    get_size=11,
+    get_color=[255, 255, 255],
+    get_text_anchor="middle",
+    get_alignment_baseline="center",
+    billboard=True,
+    pickable=False,
+)
+
+layers = [circle_layer, icon_layer]
+
+# ③ 現在地レイヤー（青い点 + 白枠）
+if st.session_state.user_location:
+    ul = st.session_state.user_location
+    user_layer = pdk.Layer(
         "ScatterplotLayer",
-        df,
+        data=[{"lat": ul["lat"], "lng": ul["lng"]}],
         get_position=["lng", "lat"],
-        get_fill_color=["color_r", "color_g", "color_b"],
-        get_radius="radius",
-        pickable=True,
-        opacity=0.85,
-        stroked=True,
+        get_fill_color=[0, 120, 255, 220],
         get_line_color=[255, 255, 255],
-        get_line_width=3,
+        line_width_min_pixels=2,
+        radius_min_pixels=12,
+        radius_max_pixels=12,
+        stroked=True,
+        filled=True,
+        pickable=False,
     )
+    layers.append(user_layer)
 
-    view_state = pdk.ViewState(
-        latitude=36.7510,
-        longitude=137.0250,
-        zoom=13,
-        pitch=0,
-    )
-
-    tooltip = {
-        "html": """
-            <div style="font-family: 'Noto Sans JP', sans-serif; padding: 8px; min-width: 180px;">
-                <div style="font-weight: 700; font-size: 14px; margin-bottom: 4px;">{name}</div>
-                <div style="font-size: 12px; color: #5a6570;">{category}</div>
-            </div>
-        """,
-        "style": {
-            "backgroundColor": "#ffffff",
-            "borderRadius": "10px",
-            "boxShadow": "0 4px 12px rgba(0,0,0,0.12)",
-            "border": "1px solid #e2e8f0"
-        }
+# ============================================
+# ツールチップ（ホバー/クリックで詳細）
+# ============================================
+tooltip = {
+    "html": """
+    <div style="font-family: -apple-system, BlinkMacSystemFont, sans-serif; padding: 10px; min-width: 200px;">
+        <div style="font-size: 1.15em; font-weight: bold; color: #222; margin-bottom: 6px;">
+            {pin} {name}
+        </div>
+        <div style="font-size: 0.8em; color: #666; margin-bottom: 8px;">
+            🏷️ {category_label}
+        </div>
+        <div style="font-size: 0.9em; color: #444; line-height: 1.5; margin-bottom: 8px;">
+            {description}
+        </div>
+        <div style="font-size: 0.8em; color: #888; line-height: 1.6;">
+            📍 {address}<br/>
+            📞 {phone}
+        </div>
+    </div>
+    """,
+    "style": {
+        "backgroundColor": "#fff",
+        "borderRadius": "10px",
+        "boxShadow": "0 4px 12px rgba(0,0,0,0.15)",
+        "border": "none",
     }
+}
 
-    st.pydeck_chart(
-        pdk.Deck(
-            layers=[layer],
-            initial_view_state=view_state,
-            tooltip=tooltip,
-            map_style="road"
+# ============================================
+# 地図描画
+# ============================================
+st.pydeck_chart(
+    pdk.Deck(
+        map_style="road",
+        initial_view_state=pdk.ViewState(
+            latitude=center_lat,
+            longitude=center_lng,
+            zoom=zoom,
+            pitch=0,
         ),
-        use_container_width=True,
-        height=480
-    )
-else:
-    st.info("該当するスポットがありません。")
+        layers=layers,
+        tooltip=tooltip,
+    ),
+    use_container_width=True,
+)
 
+# ============================================
+# スポト一覧（カード形式）
+# ============================================
+st.markdown(f"### 📍 表示中: {len(filtered)}件")
 
-# ============================================================
-# スポット一覧
-# ============================================================
-st.markdown(f"### 📍 表示中: **{len(filtered)}件**")
-
-for spot in filtered:
-    cat = spot.get("category", "")
-    cat_info = CATEGORY_CONFIG.get(cat, {})
-    label = cat_info.get("label", cat)
-    badge_color = f"background: rgb({cat_info['color'][0]}, {cat_info['color'][1]}, {cat_info['color'][2]});"
-
-    lat = spot.get("location", {}).get("lat", 0)
-    lng = spot.get("location", {}).get("lng", 0)
-    phone = spot.get("phone")
+for s in filtered:
+    loc = s.get("location", {})
+    lat, lng = loc.get("lat", ""), loc.get("lng", "")
+    gmap_url = f"https://www.google.com/maps/search/?api=1&query={lat},{lng}"
+    amap_url = f"https://maps.apple.com/?q={lat},{lng}"
+    cat_info = CATEGORIES.get(s.get("category", ""), CATEGORIES["all"])
 
     with st.container():
         st.markdown(f"""
-        <div class="spot-card">
-            <span class="badge" style="{badge_color}">{label}</span>
-            <div class="spot-name">{spot.get('name', '')}</div>
-            <div class="spot-desc">{spot.get('description', '')}</div>
-            <div class="spot-desc">📍 {spot.get('address', '')}</div>
-            {"<div class='spot-phone'>📞 " + phone + "</div>" if phone else ""}
+        <div style="
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            background: #fafafa;
+        ">
+            <h4 style="margin: 0 0 8px 0;">{cat_info["pin"]} {s.get("name", "")}</h4>
+            <p style="margin: 4px 0; color: #555; font-size: 0.9em;">
+                🏷️ {cat_info["label"]}<br/>
+                📍 {s.get("address", "")}<br/>
+                📞 {s.get("phone") or "-"}
+            </p>
+            <p style="margin: 4px 0; color: #666; font-size: 0.85em;">
+                {s.get("description", "")[:120]}{"..." if len(s.get("description", "")) > 120 else ""}
+            </p>
         </div>
         """, unsafe_allow_html=True)
 
-        # ナビボタン
-        nav_col1, nav_col2, nav_col3 = st.columns(3)
-        with nav_col1:
-            if phone:
-                st.link_button("📞 電話する", f"tel:{phone.replace('-', '')}")
-            else:
-                st.button("📞 電話する", disabled=True, use_container_width=True)
-        with nav_col2:
-            st.link_button(
-                "🗺️ Googleマップ",
-                f"https://maps.google.com/maps?q={lat},{lng}",
-                use_container_width=True
-            )
-        with nav_col3:
-            st.link_button(
-                "🍎 Appleマップ",
-                f"http://maps.apple.com/?ll={lat},{lng}",
-                use_container_width=True
-            )
+        b1, b2 = st.columns(2)
+        with b1:
+            st.link_button("🗺️ Googleマップで開く", gmap_url, use_container_width=True)
+        with b2:
+            st.link_button("🍎 Appleマップで開く", amap_url, use_container_width=True)
 
-
-# ============================================================
+# ============================================
 # フッター
-# ============================================================
-st.markdown("---")
-with st.expander("ℹ️ このアプリについて"):
-    st.markdown(f"""
-    **まちナビ**は、富山県高岡市をモデルエリアとした地域生活インフラマップです。
-
-    - 🎪 **イベント**: 地域のお祭り、マルシェ、催し
-    - 🍼 **子育て**: 子育て支援センター、児童館、学校
-    - 🏠 **暮らし**: ゴミステーション、公共施設、銭湯
-    - 🚨 **防災**: 避難所、休日当番医、AED
-
-    データ更新: {data.get('generated_at', '不明')[:10] if data.get('generated_at') else '不明'}
-    """)
+# ============================================
+st.divider()
+st.caption("まちナビ · 高岡市モデル · Phase 1 · Streamlit Cloud無料公開中")
