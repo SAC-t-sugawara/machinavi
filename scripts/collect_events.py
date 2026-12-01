@@ -2,7 +2,6 @@
 """
 高岡市のイベント情報を自動収集して spots.json を更新するスクリプト
 対象: とやまイベント予定帳（高岡市）
-収集方式: HTMLテキストパース（サイト構造変更に強い）
 """
 
 import json
@@ -14,17 +13,11 @@ from urllib.parse import quote
 import requests
 from bs4 import BeautifulSoup
 
-# ============================================
-# 設定
-# ============================================
 MUNICIPALITY_CODE = "16202"
 SOURCE_URL = "https://toyama-brand.jp/area/takaoka/"
 SPOTS_FILE = os.path.join("data", "spots.json")
 GEOCACHE_FILE = os.path.join("data", ".geocache.json")
 
-# ============================================
-# 既知の施設名 → 住所・緯度経度マッピング
-# ============================================
 KNOWN_VENUES = {
     "イオンモール高岡": {
         "address": "富山県高岡市下牧岡133番地",
@@ -96,9 +89,6 @@ KNOWN_VENUES = {
     },
 }
 
-# ============================================
-# ジオコーディングキャッシュ
-# ============================================
 def load_geocache():
     if os.path.exists(GEOCACHE_FILE):
         try:
@@ -114,11 +104,9 @@ def save_geocache(cache):
         json.dump(cache, f, ensure_ascii=False, indent=2)
 
 def geocode_address(address):
-    """住所から度経度を取得（キャッシュ付き）"""
     cache = load_geocache()
     if address in cache:
         return cache[address]
-
     try:
         url = f"https://msearch.gsi.go.jp/address-search/AddressSearch?q={quote(address)}"
         resp = requests.get(url, timeout=10)
@@ -131,40 +119,24 @@ def geocode_address(address):
             return result
     except Exception as e:
         print(f"  ジオコーディング失敗: {address} - {e}")
-
     return None
 
 def get_location(venue_name):
-    """施設名から位置情報を取得"""
-    # 既知の施設名で検索
     for known_name, info in KNOWN_VENUES.items():
         if known_name in venue_name or venue_name in known_name:
             return info["address"], info["location"]
-
-    # 施設名でジオコーディング
     loc = geocode_address(venue_name)
     if loc:
         return venue_name, loc
-
-    # デフォルト
     return "富山県高岡市", {"lat": 36.7541, "lng": 137.0123}
 
-# ============================================
-# 決定論的UUID生成
-# ============================================
 def generate_deterministic_id(municipality_code, category, name, valid_from):
     namespace = uuid.UUID("6ba7b810-9dad-11d1-80b4-00c04fd430c8")
     key = f"{municipality_code}:{category}:{name}:{valid_from}"
     return str(uuid.uuid5(namespace, key))
 
-# ============================================
-# 日付パース
-# ============================================
 def parse_date_range(date_str, year=2026):
-    """日付文字列をパースして valid_from, valid_until を返す"""
     date_str = date_str.strip().replace("\u3000", " ")
-
-    # 範囲: "12/4金〜 12/25金" または "12/4金〜12/25金"
     range_pattern = r"(\d{1,2})/(\d{1,2}).*?〜.*? (\d{1,2})/(\d{1,2})"
     range_match = re.search(range_pattern, date_str)
     if range_match:
@@ -173,8 +145,6 @@ def parse_date_range(date_str, year=2026):
         valid_from = f"{year}-{m1:02d}-{d1:02d}T00:00:00"
         valid_until = f"{y2}-{m2:02d}-{d2:02d}T23:59:59"
         return valid_from, valid_until
-
-    # 単日: "12/5土"
     single_pattern = r"(\d{1,2})/(\d{1,2})"
     single_match = re.search(single_pattern, date_str)
     if single_match:
@@ -182,20 +152,13 @@ def parse_date_range(date_str, year=2026):
         valid_from = f"{year}-{m:02d}-{d:02d}T00:00:00"
         valid_until = f"{year}-{m:02d}-{d:02d}T23:59:59"
         return valid_from, valid_until
-
-    # デフォルト: 今日から7日間
     today = datetime.now()
     valid_from = today.strftime("%Y-%m-%dT00:00:00")
     valid_until = (today + timedelta(days=7)).strftime("%Y-%m-%dT23:59:59")
     return valid_from, valid_until
 
-# ============================================
-# イベント収集（テキストパース方式）
-# ============================================
 def fetch_events():
-    """Webからイベント情報を収集（テキストベースパース）"""
     events = []
-
     try:
         headers = {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
@@ -204,31 +167,18 @@ def fetch_events():
         resp = requests.get(SOURCE_URL, headers=headers, timeout=15)
         resp.raise_for_status()
         soup = BeautifulSoup(resp.text, "html.parser")
-
-        # ページ全体のテキストを取得
         text = soup.get_text("\n")
         lines = [line.strip() for line in text.split("\n") if line.strip()]
-
         print(f"  ページ行数: {len(lines)}")
-
-        # とやまイベント予定帳のパターンでイベントを抽出
-        # パターン: 日付行 → イベント名 → 会場 → カテゴリ
         i = 0
         while i < len(lines):
             line = lines[i]
-
-            # 日付パターンを検出（例: "12/4金〜 12/25金" または "12/5"）
             date_match = re.search(r"\d{1,2}/\d{1,2}[月火水木金土日]?", line)
-
             if date_match and ("〜" in line or len(line) < 15):
                 date_str = line
-                # 次の行をイベント名として取得
                 if i + 1 < len(lines):
                     event_line = lines[i + 1]
-                    # イベント名から不要な文字を除去
                     event_name = event_line.split("【")[0].split("(")[0].strip()
-
-                    # 会場名を推定（次の行または既知の施設名を含むか）
                     venue = "高岡市"
                     for j in range(i + 1, min(i + 4, len(lines))):
                         check_line = lines[j]
@@ -238,8 +188,6 @@ def fetch_events():
                                 break
                         if venue != "高岡市":
                             break
-
-                    # カテリ判定
                     category = "event"
                     cat_keywords = {
                         "childcare": ["子ども", "子育て", "親子", "0歳", "保育", "こども", "子供"],
@@ -251,11 +199,8 @@ def fetch_events():
                             if kw in event_line or kw in date_str:
                                 category = cat
                                 break
-
                     valid_from, valid_until = parse_date_range(date_str)
                     address, location = get_location(venue)
-
-                    # イベント名が有効かチェック
                     if len(event_name) > 3 and not event_name.startswith("http"):
                         event = {
                             "id": generate_deterministic_id(MUNICIPALITY_CODE, category, event_name, valid_from),
@@ -273,26 +218,16 @@ def fetch_events():
                         }
                         events.append(event)
                         print(f"  + [{category}] {event_name} ({date_str})")
-
-                    i += 2  # 日付行+イベント名行をスキップ
+                    i += 2
                     continue
-
             i += 1
-
         print(f"  抽出イベント数: {len(events)}")
-
-        # イベントが0件の場合は警告
         if len(events) == 0:
-            print("  警告: イベントを取得できませんでした。サイト構造が変更された可能性があります。")
-
+            print("  警告: イベントを取得できませんでした。")
     except Exception as e:
         print(f"  イベント取得エラー: {e}")
-
     return events
 
-# ============================================
-# spots.json の読み書き
-# ============================================
 def load_existing_spots():
     if not os.path.exists(SPOTS_FILE):
         return {"spots": []}
@@ -312,25 +247,17 @@ def save_spots(data):
     with open(SPOTS_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
-# ============================================
-# メイン処理
-# ============================================
 def main():
     print("=" * 50)
     print("高岡市イベント自動収集開始")
     print(f"対象: {SOURCE_URL}")
     print("=" * 50)
-
-    # 既存データを読み込み
     data = load_existing_spots()
     existing_ids = {s["id"] for s in data["spots"]}
     print(f"\n既存スポット数: {len(existing_ids)}")
-
-    # イベントを収集
     new_events = fetch_events()
     added = 0
     skipped = 0
-
     print(f"\n--- 重複チェック ---")
     for event in new_events:
         if event["id"] not in existing_ids:
@@ -340,8 +267,6 @@ def main():
         else:
             skipped += 1
             print(f"  = スキップ（重複）: {event['name']}")
-
-    # 保存
     save_spots(data)
     print(f"\n{'=' * 50}")
     print("収集完了")
