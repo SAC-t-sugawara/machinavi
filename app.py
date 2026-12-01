@@ -3,6 +3,7 @@ import math
 from datetime import datetime, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from urllib.parse import urlsplit
 
 import streamlit as st
 import streamlit.components.v1 as components
@@ -119,6 +120,33 @@ def text(value):
     return "" if value is None else str(value)
 
 
+def safe_source_url(value):
+    """外部リンクして使えるHTTP/HTTPSのURLだけを渡す。"""
+    if not isinstance(value, str):
+        return ""
+
+    url = value.strip()
+
+    if not url or any(ord(char) < 32 for char in url):
+        return ""
+
+    try:
+        parsed = urlsplit(url)
+
+        if (
+            parsed.scheme.lower() in {"http", "https"}
+            and parsed.hostname
+            and not parsed.username
+            and not parsed.password
+        ):
+            return url
+
+    except ValueError:
+        pass
+
+    return ""
+
+
 def valid_coordinates(location):
     """不正な座標をデフォルト位置に置き換えず、位置なしとして扱う。"""
     if not isinstance(location, dict):
@@ -190,6 +218,7 @@ for index, spot in enumerate(spots):
             "address": text(spot.get("address")),
             "description": text(spot.get("description")),
             "phone": text(spot.get("phone")),
+            "source_url": safe_source_url(spot.get("source_url")),
             "lat": lat,
             "lng": lng,
             "fromMs": date_to_ms(spot.get("valid_from")),
@@ -208,11 +237,11 @@ payload = {
 # </script> 等によるHTMLへの割り込みを防ぐ
 payload_json = (
     json.dumps(payload, ensure_ascii=False, allow_nan=False)
-    .replace("<", "\\u003c")
-    .replace(">", "\\u003e")
-    .replace("&", "\\u0026")
-    .replace("\u2028", "\\u2028")
-    .replace("\u2029", "\\u2029")
+    .replace("<", "\u003c")
+    .replace(">", "\u003e")
+    .replace("&", "\u0026")
+    .replace(" ", "\u2028")
+    .replace(" ", "\u2029")
 )
 
 ui_path = BASE_DIR / "ui.html"
