@@ -972,6 +972,242 @@ a {
     scroll-behavior: auto !important;
   }
 }
+/* ==========================================
+   詳細パネル：デザイン調整
+   ページ全体・地図・リストの配置は変更しない
+========================================== */
+
+#detail {
+  display: flex;
+  flex-direction: column;
+
+  width: min(420px, calc(100% - 32px));
+  max-height: calc(100% - 90px);
+
+  overflow: hidden;
+  border: 1px solid rgba(221, 231, 236, .95);
+  border-radius: 20px;
+  background: #fff;
+
+  box-shadow:
+    0 16px 48px rgba(22, 42, 60, .18),
+    0 3px 10px rgba(22, 42, 60, .06);
+}
+
+/* ヘッダーはスクロールさせない */
+#detail .detail-head {
+  flex: 0 0 auto;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px 20px 12px;
+}
+
+#detail .detail-head > div {
+  min-width: 0;
+}
+
+#detail .category-tag {
+  font-size: 10px;
+  letter-spacing: .02em;
+}
+
+#detail .detail-title {
+  margin-top: 8px;
+  color: #203247;
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.6;
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+
+#detail .close {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  background: #f1f5f7;
+  color: #7b8b9b;
+  transition: background .15s, color .15s;
+}
+
+#detail .close:hover {
+  background: #e5edf1;
+  color: #243b50;
+}
+
+/* 長い説明はこの部分だけスクロール */
+#detail .detail-body {
+  flex: 1 1 auto;
+  min-height: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+
+  padding: 0 20px 20px;
+  scrollbar-width: thin;
+  scrollbar-color: #ccd8df transparent;
+}
+
+#detail .detail-meta {
+  margin: 14px 0;
+  gap: 9px 6px;
+  color: #6b7d8e;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+#detail .detail-description {
+  margin-top: 15px;
+  color: #4e6377;
+  font-size: 12px;
+  line-height: 1.95;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   固定フッター
+   既存の .detail-actions は使用しない
+========================================== */
+
+#detail .detail-footer {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  gap: 9px;
+
+  padding: 14px 16px 16px;
+  border-top: 1px solid #e8eef2;
+  background: #fbfdfd;
+}
+
+/* 掲載元未登録なら、その枠も非表示 */
+#detail .detail-source:empty {
+  display: none;
+}
+
+/* 掲載元：全幅のメインボタン */
+#detail .detail-source > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 11px 14px;
+
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: var(--accent);
+  color: #fff;
+
+  text-decoration: none;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  transition: background .15s, box-shadow .15s;
+}
+
+#detail .detail-source > a:hover {
+  background: var(--accent-dark);
+  box-shadow: 0 4px 12px rgba(22, 124, 120, .16);
+}
+
+/* ドメイン表示付きのsourceLinkにも対応 */
+#detail .detail-source .source-action-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+#detail .detail-source .source-action-text strong {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+#detail .detail-source .source-action-text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.4;
+  opacity: .8;
+}
+
+#detail .detail-source > a > span:last-child {
+  flex: 0 0 auto;
+}
+
+/* 地図リンク：必ず同じ幅で横並び */
+#detail .detail-navigation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+#detail .detail-navigation > a.detail-map-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  min-width: 0;
+  min-height: 38px;
+  padding: 9px 6px;
+
+  border: 1px solid #e0e8ed;
+  border-radius: 10px;
+  background: #f0f5f7;
+  color: #526b80;
+
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  transition: background .15s, border-color .15s;
+}
+
+#detail .detail-navigation > a.detail-map-button:hover {
+  border-color: #c7d8df;
+  background: #e5eef2;
+}
+
+/* スマホでも地図ボタンは横並びを維持 */
+@media (max-width: 760px) {
+  #detail {
+    left: 10px;
+    width: calc(100% - 20px);
+    max-height: calc(100% - 80px);
+    border-radius: 17px;
+  }
+
+  #detail .detail-head {
+    padding: 16px 16px 10px;
+  }
+
+  #detail .detail-title {
+    font-size: 16px;
+  }
+
+  #detail .detail-body {
+    padding: 0 16px 16px;
+  }
+
+  #detail .detail-footer {
+    padding: 12px;
+    gap: 8px;
+  }
+}
 </style>
 </head>
 
@@ -1602,22 +1838,30 @@ function renderDetail() {
       )}</p>
     </div>
 
-    <div class="detail-actions">
-      ${sourceLink(spot, "detail")}
+    <div class="detail-footer">
+      <div class="detail-source">${sourceLink(spot, "detail")}</div>
 
-      <a
-        href="${esc(googleUrl(spot))}"
-        class="secondary"
-        target="_blank"
-        rel="noopener noreferrer"
-      >Googleマップ ↗</a>
+      <div class="detail-navigation">
+        <a
+          class="detail-map-button"
+          href="${esc(googleUrl(spot))}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Googleマップ</span>
+          <span aria-hidden="true">↗</span>
+        </a>
 
-      <a
-        href="${esc(appleUrl(spot))}"
-        class="secondary"
-        target="_blank"
-        rel="noopener noreferrer"
-      >Appleマップ ↗</a>
+        <a
+          class="detail-map-button"
+          href="${esc(appleUrl(spot))}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Appleマップ</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
   `;
 
