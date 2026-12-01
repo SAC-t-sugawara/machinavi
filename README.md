@@ -18,11 +18,28 @@ https://machinavi-xxx.streamlit.app
 
 ---
 
+## 機能一覧
+
+| 機能 | 説明 |
+|------|------|
+| 🗺️ インタラクティブ地図 | PyDeckによる軽量マップ表示（OpenStreetMapタイル） |
+| 🎨 カテゴリ別ピン | イベント(赤)・子育て(青)・暮らし(緑)・防災(赤)の色分けピン |
+| 🔍 カテゴリフィルター | 5つのボタンで即座に絞り込み |
+| 📍 現在地表示 | ブラウザの位置情報を取得して現在地に青い点を表示 |
+| 📅 開催期間表示 | 「12/5(土)〜12/6(日)」形式でイベント期間を表示 |
+| 🟢 開催中バッジ | 現在開催中イベントに自動でバッジを付与 |
+| 📋 サイドリスト | 地図右側にスポット一覧を表示（2カラムレイアウト） |
+| 🔗 地図連動 | リストクリックで地図中心を移動、選択ピンを拡大表示 |
+| 🗺️ 外部マップ連携 | Googleマップ・Appleマップで開くボタン |
+| 🔄 自動データ収集 | GitHub Actionsで毎週火・金にイベントを自動収集 |
+
+---
+
 ## リポジトリ構成
 
 ```
 machinavi/
-├── app.py                          ← Streamlitアプリ本体
+├── app.py                          ← Streamlitアプリ本体（UI・地図・リスト）
 ├── requirements.txt                ← Pythonライブラリ一覧
 ├── README.md                       ← このファイル
 ├── .gitignore                      ← Git管理対象外の設定
@@ -67,9 +84,9 @@ streamlit run app.py
 
 ### 方法B: GitHub Actionsで自動収集
 
-毎週火曜・金曜の正午（日本時間）に自動実行:
+毎週火曜・金曜 正午（JST）に自動実行:
 
-1. イベント情報をWebからスクレイピング
+1. とやまイベント予定帳（高岡市）からイベント情報をスクレイピング
 2. 新しいイベントを `data/spots.json` に追記
 3. 自動コミット＆プッシュ
 4. Streamlit Cloudが自動再デプロイ
@@ -87,7 +104,7 @@ streamlit run app.py
 | 地図タイル | OpenStreetMap | 無料 |
 | ホスティング | Streamlit Cloud | 無料 |
 | データ収集 | Python + GitHub Actions | 無料（Publicリポジトリ） |
-| ジオコーディング | 国土地理院API / Geolonia | 無料 |
+| ジオコーディング | 国土地理院API | 無料 |
 
 **月額合計: 0円**
 
@@ -117,9 +134,9 @@ streamlit run app.py
 ## 開発ロードマップ
 
 - [x] Phase 0: システム設計・MVPプロトタイプ
-- [ ] Phase 1: Streamlit Cloud公開・高岡市データ拡充
+- [x] Phase 1: Streamlit Cloud公開・高岡市データ拡充・UI改善
 - [ ] Phase 2: SQLiteユーザー管理・お気に入り・簡易AIアシスタント
-- [ ] Phase 3: Supabase移行・LINEログイン・Stripe決済・AI広報アシスタント（RAG）
+- [ ] Phase 3: Supabase移行・LINEログイン・Stripe決済・AI報アシスタント（RAG）
 
 ---
 
@@ -129,4 +146,4 @@ MIT License
 
 ---
 
-*まちナビは富県高岡市を愛する個人開発プロジェクトです。*
+*まちナビは富山県高岡市を愛する個人開発プロジェクトです。*
