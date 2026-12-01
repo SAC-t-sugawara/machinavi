@@ -84,9 +84,77 @@
       "valid_until": "2026-12-01T17:00:00",
       "is_sponsored": false,
       "source_url": "https://takaoka-med.jp/doctor"
+    },
+    {
+      "id": "f9aaa2e6-5659-5e5b-a180-730a5e0739e5",
+      "municipality_code": "16202",
+      "category": "event",
+      "name": "高岡駅前マルシェ (12/05)",
+      "description": "地元野菜・手工芸品の販売。子供連れOK。",
+      "address": "富山県高岡市駅前通り",
+      "location": {
+        "lat": 36.748,
+        "lng": 137.0353
+      },
+      "phone": "0766-22-3333",
+      "valid_from": "2026-12-05T10:00:13.227540",
+      "valid_until": "2026-12-05T15:00:13.227540",
+      "is_sponsored": false,
+      "source_url": "https://takaoka-event.jp/marche"
+    },
+    {
+      "id": "f9aaa2e6-5659-5e5b-a180-730a5e0739e5",
+      "municipality_code": "16202",
+      "category": "event",
+      "name": "高岡駅前マルシェ (12/05)",
+      "description": "地元野菜・手工芸品の販売。子供連れOK。",
+      "address": "富山県高岡市駅前通り",
+      "location": {
+        "lat": 36.748,
+        "lng": 137.0353
+      },
+      "phone": "0766-22-3333",
+      "valid_from": "2026-12-05T10:00:13.227540",
+      "valid_until": "2026-12-05T15:00:13.227540",
+      "is_sponsored": false,
+      "source_url": "https://takaoka-event.jp/marche"
+    },
+    {
+      "id": "1f75dd26-3298-5464-a4d8-a07ed0d14a90",
+      "municipality_code": "16202",
+      "category": "event",
+      "name": "高岡市市民文化会館 特別展",
+      "description": "高岡銅器の歴史と現代作家展。入場無料。",
+      "address": "富山県高岡市定塱町",
+      "location": {
+        "lat": 36.7444,
+        "lng": 137.0429
+      },
+      "phone": null,
+      "valid_from": "2026-12-01T09:00:13.227540",
+      "valid_until": "2026-12-15T17:00:13.227540",
+      "is_sponsored": false,
+      "source_url": "https://www.city.takaoka.toyama.jp/culture"
+    },
+    {
+      "id": "1f75dd26-3298-5464-a4d8-a07ed0d14a90",
+      "municipality_code": "16202",
+      "category": "event",
+      "name": "高岡市市民文化会館 特別展",
+      "description": "高岡銅器の歴史と現代作家展。入場無料。",
+      "address": "富山県高岡市定塱町",
+      "location": {
+        "lat": 36.7444,
+        "lng": 137.0429
+      },
+      "phone": null,
+      "valid_from": "2026-12-01T09:00:13.227540",
+      "valid_until": "2026-12-15T17:00:13.227540",
+      "is_sponsored": false,
+      "source_url": "https://www.city.takaoka.toyama.jp/culture"
     }
   ],
-  "generated_at": "2026-12-01T12:00:00",
+  "generated_at": "2026-12-01T06:13:13.230101",
   "municipality": {
     "code": "16202",
     "name": "高岡市"
