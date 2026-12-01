@@ -14,24 +14,40 @@ st.set_page_config(
 )
 
 # ============================================
-# カスタムCSS
+# カスタムCSS（スマホ対応・メニュー折り返し防止）
 # ============================================
 st.markdown("""
 <style>
-stButton > button { width: 100%; border-radius: 20px; font-size: 0.9rem; }
-.block-container { padding-top: 1rem; padding-bottom: 1rem; max-width: 100%; }
+/* カテゴリボタンを1行に収める */
+stButton > button {
+    width: 100%;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    padding: 0.25rem 0.5rem;
+    white-space: nowrap;
+    min-height: 2.2rem;
+}
+/* カラム間の隙間を縮小 */
+[data-testid="stHorizontalBlock"] {
+    gap: 0.4rem !important;
+}
+.block-container {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    max-width: 100%;
+}
 </style>
 """, unsafe_allow_html=True)
 
 # ============================================
-# カテゴリ定義
+# カテゴリ定義（短いラベル）
 # ============================================
 CATEGORIES = {
     "all":       {"label": "すべて",   "icon": "📋", "pin": "📍", "color": [128, 128, 128]},
     "event":     {"label": "イベント", "icon": "🎪", "pin": "🎪", "color": [234,  88,  72]},
     "childcare": {"label": "子育て",   "icon": "🍼", "pin": "🍼", "color": [ 59, 130, 246]},
     "life":      {"label": "暮らし",   "icon": "🏠", "pin": "🏠", "color": [ 34, 197,  94]},
-    "disaster":  {"label": "防災",     "icon": "", "pin": "🚨", "color": [239,  68,  68]},
+    "disaster":  {"label": "防災",     "icon": "🚨", "pin": "🚨", "color": [239,  68,  68]},
 }
 
 def get_color(category: str) -> list:
@@ -41,7 +57,7 @@ def get_pin(category: str) -> str:
     return CATEGORIES.get(category, CATEGORIES["all"])["pin"]
 
 # ============================================
-# データ読み込み（エラーハンドリング強化）
+# データ読み込み（spots.json は {"spots": [...]} 形式）
 # ============================================
 @st.cache_data
 def load_spots():
@@ -60,20 +76,28 @@ def load_spots():
                 return []
 
     if raw_data is None:
-        st.warning("spots.json が見つかりません。デモデータを使用します。")
+        st.warning("spots.json が見つかりません。")
         return []
 
-    if not isinstance(raw_data, list):
-        st.error(f"spots.json の形式が不正です。list が期待されますが {type(raw_data).__name__} が見つかりました。")
+    # spots.json は {"spots": [...]} 形式
+    if isinstance(raw_data, dict):
+        if "spots" in raw_data and isinstance(raw_data["spots"], list):
+            raw_list = raw_data["spots"]
+        else:
+            st.error(f"spots.json の形式が不正です。'spots' キーが見つかりません。")
+            return []
+    elif isinstance(raw_data, list):
+        raw_list = raw_data
+    else:
+        st.error(f"spots.json の形式が不正です。dict または list が期待されますが {type(raw_data).__name__} が見つかりました。")
         return []
 
     # 有効なスポットだけを抽出
     valid_spots = []
-    for i, item in enumerate(raw_data):
+    for i, item in enumerate(raw_list):
         if not isinstance(item, dict):
             st.warning(f"spots.json [{i}] が辞書ではありません（{type(item).__name__}）。スキップします。")
             continue
-        # 必須フィールドの確認
         if "name" not in item or "location" not in item:
             st.warning(f"spots.json [{i}] に必須フィールド（name, location）がありません。スキップします。")
             continue
@@ -91,21 +115,20 @@ spots = load_spots()
 # ============================================
 st.title("🗾 まちナビ · 高岡")
 st.caption("日常の「どこ行く？」を解決する地域イベント＆生活インフラマップ")
-
-# データ件数表示
 st.caption(f"📊 読み込み済みデータ: {len(spots)}件")
 
 # ============================================
-# カテゴリフィルター
+# カテゴリフィルター（1行に収める）
 # ============================================
 st.subheader("カテゴリで絞り込み:")
 
-cols = st.columns(len(CATEGORIES))
+# 5カラムで均等配置、gap縮小で1行に収める
+cols = st.columns(5)
 selected_category = "all"
 
 for i, (key, info) in enumerate(CATEGORIES.items()):
     with cols[i]:
-        if st.button(f"{info["icon"]} {info["label"]}", key=f"cat_{key}", use_container_width=True):
+        if st.button(f"{info['icon']} {info['label']}", key=f"cat_{key}", use_container_width=True):
             selected_category = key
 
 # フィルタ適用
@@ -142,11 +165,9 @@ if "user_location" not in st.session_state:
 # ============================================
 # 現在地ボタン
 # ============================================
-col1, col2 = st.columns([1, 4])
-with col1:
-    if st.button("📍 現在地を中心に", use_container_width=True, type="secondary"):
-        st.session_state.recenter = True
-        st.rerun()
+if st.button("📍 現在地を中心に", use_container_width=False, type="secondary"):
+    st.session_state.recenter = True
+    st.rerun()
 
 # ============================================
 # 地図中心・ズームの決定
@@ -168,7 +189,7 @@ if st.session_state.get("recenter"):
         st.session_state.recenter = False
 
 # ============================================
-# レイヤーデータ準備
+# レイーデータ準備
 # ============================================
 layer_data = []
 for s in filtered:
@@ -240,7 +261,7 @@ if st.session_state.user_location:
     layers.append(user_layer)
 
 # ============================================
-# ツールップ
+# ツールチップ
 # ============================================
 tooltip = {
     "html": """
