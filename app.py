@@ -14,49 +14,24 @@ st.set_page_config(
 )
 
 # ============================================
-# カスタムCSS（スマホ対応）
+# カスタムCSS
 # ============================================
 st.markdown("""
 <style>
-stButton > button {
-    width: 100%;
-    border-radius: 20px;
-    font-size: 0.9rem;
-}
-.block-container {
-    padding-top: 1rem;
-    padding-bottom: 1rem;
-    max-width: 100%;
-}
+stButton > button { width: 100%; border-radius: 20px; font-size: 0.9rem; }
+.block-container { padding-top: 1rem; padding-bottom: 1rem; max-width: 100%; }
 </style>
 """, unsafe_allow_html=True)
 
 # ============================================
-# データ読み込み
-# ============================================
-@st.cache_data
-def load_spots():
-    json_path = os.path.join("data", "spots.json")
-    if os.path.exists(json_path):
-        with open(json_path, "r", encoding="utf-8") as f:
-            return json.load(f)
-    alt_path = "spots.json"
-    if os.path.exists(alt_path):
-        with open(alt_path, "r", encoding="utf-8") as f:
-            return json.load(f)
-    return []
-
-spots = load_spots()
-
-# ============================================
-# カテゴリ定義（絵文字アイコン付き）
+# カテゴリ定義
 # ============================================
 CATEGORIES = {
     "all":       {"label": "すべて",   "icon": "📋", "pin": "📍", "color": [128, 128, 128]},
     "event":     {"label": "イベント", "icon": "🎪", "pin": "🎪", "color": [234,  88,  72]},
     "childcare": {"label": "子育て",   "icon": "🍼", "pin": "🍼", "color": [ 59, 130, 246]},
     "life":      {"label": "暮らし",   "icon": "🏠", "pin": "🏠", "color": [ 34, 197,  94]},
-    "disaster":  {"label": "防災",     "icon": "🚨", "pin": "🚨", "color": [239,  68,  68]},
+    "disaster":  {"label": "防災",     "icon": "", "pin": "🚨", "color": [239,  68,  68]},
 }
 
 def get_color(category: str) -> list:
@@ -66,10 +41,59 @@ def get_pin(category: str) -> str:
     return CATEGORIES.get(category, CATEGORIES["all"])["pin"]
 
 # ============================================
+# データ読み込み（エラーハンドリング強化）
+# ============================================
+@st.cache_data
+def load_spots():
+    """spots.json を読み込み、不正なデータを除外"""
+    paths_to_try = [os.path.join("data", "spots.json"), "spots.json"]
+    raw_data = None
+
+    for p in paths_to_try:
+        if os.path.exists(p):
+            try:
+                with open(p, "r", encoding="utf-8") as f:
+                    raw_data = json.load(f)
+                break
+            except Exception as e:
+                st.error(f"JSON読み込みエラー ({p}): {e}")
+                return []
+
+    if raw_data is None:
+        st.warning("spots.json が見つかりません。デモデータを使用します。")
+        return []
+
+    if not isinstance(raw_data, list):
+        st.error(f"spots.json の形式が不正です。list が期待されますが {type(raw_data).__name__} が見つかりました。")
+        return []
+
+    # 有効なスポットだけを抽出
+    valid_spots = []
+    for i, item in enumerate(raw_data):
+        if not isinstance(item, dict):
+            st.warning(f"spots.json [{i}] が辞書ではありません（{type(item).__name__}）。スキップします。")
+            continue
+        # 必須フィールドの確認
+        if "name" not in item or "location" not in item:
+            st.warning(f"spots.json [{i}] に必須フィールド（name, location）がありません。スキップします。")
+            continue
+        if not isinstance(item.get("location"), dict):
+            st.warning(f"spots.json [{i}] の location が辞書ではありません。スキップします。")
+            continue
+        valid_spots.append(item)
+
+    return valid_spots
+
+spots = load_spots()
+
+# ============================================
 # ヘッダー
 # ============================================
 st.title("🗾 まちナビ · 高岡")
 st.caption("日常の「どこ行く？」を解決する地域イベント＆生活インフラマップ")
+
+# データ件数表示
+st.caption(f"📊 読み込み済みデータ: {len(spots)}件")
 
 # ============================================
 # カテゴリフィルター
@@ -165,10 +189,8 @@ for s in filtered:
     })
 
 # ============================================
-# 地図レイヤー（ピクセル固定イズの「かわいいピン」）
+# 地図レイヤー（かわいいピン）
 # ============================================
-
-# ① 色付き丸ピン（下地）— ズームに関係なく14pxで固定
 circle_layer = pdk.Layer(
     "ScatterplotLayer",
     data=layer_data,
@@ -176,15 +198,14 @@ circle_layer = pdk.Layer(
     get_fill_color=["color_r", "color_g", "color_b", 230],
     get_line_color=[255, 255, 255],
     line_width_min_pixels=2,
-    radius_min_pixels=14,   # ← ズーム関係なく14px（固定）
-    radius_max_pixels=14,   # ← 最大も14px（固定）
+    radius_min_pixels=14,
+    radius_max_pixels=14,
     stroked=True,
     filled=True,
     pickable=True,
     opacity=1.0,
 )
 
-# ② 絵文字アイコン（丸ピンの中心に重ねる）
 icon_layer = pdk.Layer(
     "TextLayer",
     data=layer_data,
@@ -200,7 +221,7 @@ icon_layer = pdk.Layer(
 
 layers = [circle_layer, icon_layer]
 
-# ③ 現在地レイヤー（青い点 + 白枠）
+# 現在地レイヤー
 if st.session_state.user_location:
     ul = st.session_state.user_location
     user_layer = pdk.Layer(
@@ -219,7 +240,7 @@ if st.session_state.user_location:
     layers.append(user_layer)
 
 # ============================================
-# ツールチップ（ホバー/クリックで詳細）
+# ツールップ
 # ============================================
 tooltip = {
     "html": """
@@ -266,7 +287,7 @@ st.pydeck_chart(
 )
 
 # ============================================
-# スポト一覧（カード形式）
+# スポット一覧
 # ============================================
 st.markdown(f"### 📍 表示中: {len(filtered)}件")
 
