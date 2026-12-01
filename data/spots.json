@@ -152,6 +152,57 @@
       "valid_until": "2026-12-15T17:00:13.227540",
       "is_sponsored": false,
       "source_url": "https://www.city.takaoka.toyama.jp/culture"
+    },
+    {
+      "id": "495dae24-47ad-5e0c-99fd-1762228e86b7",
+      "municipality_code": "16202",
+      "category": "life",
+      "name": "高岡市生涯学習センターホール",
+      "description": "高岡市生涯学習センターホールで開催。0歳児から楽しめる親子向けコンサート。応募は10/10〜10/25、抽選。",
+      "address": "富山県高岡市",
+      "location": {
+        "lat": 36.7541,
+        "lng": 137.0123
+      },
+      "phone": null,
+      "valid_from": "2026-10-10T00:00:00",
+      "valid_until": "2026-10-10T23:59:59",
+      "is_sponsored": false,
+      "source_url": "https://toyama-brand.jp/area/takaoka/"
+    },
+    {
+      "id": "f34e1783-4b22-58df-8496-c059c40f7601",
+      "municipality_code": "16202",
+      "category": "event",
+      "name": "高岡市の全種別を見る",
+      "description": "高岡市で開催。12/1 時点",
+      "address": "富山県高岡市",
+      "location": {
+        "lat": 36.7541,
+        "lng": 137.0123
+      },
+      "phone": null,
+      "valid_from": "2026-12-01T00:00:00",
+      "valid_until": "2026-12-01T23:59:59",
+      "is_sponsored": false,
+      "source_url": "https://toyama-brand.jp/area/takaoka/"
+    },
+    {
+      "id": "86ee1b2d-4146-5ed9-bab1-d6491805d8e4",
+      "municipality_code": "16202",
+      "category": "childcare",
+      "name": "高岡市の会場",
+      "description": "イオンモール高岡で開催。12/4 金 〜 12/25 金 ｜ イオンモール高岡 ｜ 子ども",
+      "address": "富山県高岡市下牧岡133番地",
+      "location": {
+        "lat": 36.7308,
+        "lng": 137.0115
+      },
+      "phone": null,
+      "valid_from": "2026-12-04T00:00:00",
+      "valid_until": "2026-12-25T23:59:59",
+      "is_sponsored": false,
+      "source_url": "https://toyama-brand.jp/area/takaoka/"
     }
   ],
   "generated_at": "2026-12-01T06:13:13.230101",
