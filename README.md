@@ -22,7 +22,7 @@ https://machinavi-xxx.streamlit.app
 
 | 機能 | 説明 |
 |------|------|
-| 🗺️ インタラクティブ地図 | PyDeckによる軽量マップ表示（OpenStreetMapタイル） |
+| 🗺️ インタラクティブ地図 | Leafletによる軽量マップ表示（OpenStreetMapタイル） |
 | 🎨 カテゴリ別ピン | イベント(赤)・子育て(青)・暮らし(緑)・防災(赤)の色分けピン |
 | 🔍 カテゴリフィルター | 5つのボタンで即座に絞り込み |
 | 📍 現在地表示 | ブラウザの位置情報を取得して現在地に青い点を表示 |
@@ -109,7 +109,7 @@ python scripts/collect_events.py --prune-only --dry-run
 
 | 層 | 技術 | コスト |
 |----|------|--------|
-| フロントエンド | Streamlit + PyDeck | 無料 |
+| フロントエンド | Streamlit + Leaflet / HTML・CSS・JavaScript | 無料 |
 | 地図タイル | OpenStreetMap | 無料 |
 | ホスティング | Streamlit Cloud | 無料 |
 | データ収集 | Python + GitHub Actions | 無料（Publicリポジトリ） |
