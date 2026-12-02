@@ -28,7 +28,7 @@ import unicodedata
 import uuid
 
 from collections import deque
-from datetime import datetime, time as clock
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import (
     parse_qsl,
@@ -45,6 +45,11 @@ import requests
 from bs4 import BeautifulSoup
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
+
+try:
+    from .lifecycle import interpret_datetime, is_expired, period_status
+except ImportError:
+    from lifecycle import interpret_datetime, is_expired, period_status
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -123,6 +128,15 @@ def atomic_write_json(path, data):
     temp_path = None
 
     try:
+        rendered = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+
+        if path.exists():
+            try:
+                if path.read_text(encoding="utf-8") == rendered:
+                    return
+            except OSError:
+                pass
+
         with tempfile.NamedTemporaryFile(
             mode="w",
             encoding="utf-8",
@@ -131,8 +145,7 @@ def atomic_write_json(path, data):
             suffix=".tmp",
             delete=False,
         ) as f:
-            json.dump(data, f, ensure_ascii=False, indent=2)
-            f.write("\n")
+            f.write(rendered)
             f.flush()
             os.fsync(f.fileno())
             temp_path = Path(f.name)
@@ -177,29 +190,10 @@ def valid_location(value):
 # =========================================================
 def parse_iso_date(value, end_of_day=False):
     """ISO形式以外を曖昧に解釈しない。"""
-    raw = clean(value)
-
-    if not re.match(r"^\d{4}-\d{2}-\d{2}(?:$|[T ])", raw):
+    dt, status = interpret_datetime(value, end_of_day=end_of_day)
+    if status != "valid" or dt is None:
         return None
-
-    try:
-        if len(raw) == 10:
-            day = datetime.strptime(raw, "%Y-%m-%d").date()
-            dt = datetime.combine(
-                day,
-                clock.max if end_of_day else clock.min,
-                tzinfo=JST,
-            )
-        else:
-            dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
-
-            if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=JST)
-
-        return dt.astimezone(JST).isoformat(timespec="seconds")
-
-    except ValueError:
-        return None
+    return dt.isoformat(timespec="milliseconds")
 
 
 FULL_DATE = re.compile(
@@ -294,11 +288,16 @@ def parse_labeled_date_range(value):
         if end < start:
             return None, None
 
-        end = end.replace(hour=23, minute=59, second=59)
+        end = end.replace(
+            hour=23,
+            minute=59,
+            second=59,
+            microsecond=999000,
+        )
 
         return (
             start.isoformat(timespec="seconds"),
-            end.isoformat(timespec="seconds"),
+            end.isoformat(timespec="milliseconds"),
         )
 
     except ValueError:
@@ -469,7 +468,19 @@ def make_event(
     if not name or not start:
         return None
 
-    if end and datetime.fromisoformat(end) < datetime.fromisoformat(start):
+    start_dt, start_status = interpret_datetime(start)
+    end_dt, end_status = interpret_datetime(end, end_of_day=True)
+
+    if start_status == "invalid":
+        LOG.warning("開始日時が不正なため記事を保留: %s / %s", name, start)
+        return None
+
+    if end_status == "invalid":
+        LOG.warning("終了日時が不正なため日時不明として残す: %s / %s", name, end)
+        end_dt = None
+
+    if start_dt is not None and end_dt is not None and end_dt < start_dt:
+        LOG.warning("開始・終了の順序が不正なため記事を保留: %s", name)
         return None
 
     venue = clean(venue)
@@ -850,6 +861,77 @@ def collect(source_url, args, venues):
 # =========================================================
 # 更新
 # =========================================================
+def prune_expired(data, now):
+    spots = data["spots"]
+    remaining = []
+    deleted = 0
+    unknown = 0
+
+    for spot in spots:
+        until_status = "missing"
+        until, until_status = interpret_datetime(
+            spot.get("valid_until"),
+            end_of_day=True,
+        )
+
+        status = period_status(spot)
+        if status.startswith("invalid"):
+            LOG.warning(
+                "不正な期間を検知: id=%s name=%s valid_from=%r valid_until=%r (%s)",
+                spot.get("id"),
+                spot.get("name"),
+                spot.get("valid_from"),
+                spot.get("valid_until"),
+                status,
+            )
+
+        if until_status in {"missing", "invalid"}:
+            unknown += 1
+        elif is_expired(spot, now):
+            deleted += 1
+            continue
+
+        remaining.append(spot)
+
+    data["spots"] = remaining
+    return deleted, unknown, len(remaining)
+
+
+def merge_records(data, records, now):
+    merged = list(data["spots"])
+    positions = {
+        spot["id"]: index
+        for index, spot in enumerate(merged)
+        if spot.get("id")
+    }
+    now_text = now.isoformat(timespec="seconds")
+    added = 0
+    updated = 0
+
+    for record in records:
+        record["last_fetched_at"] = now_text
+        if record["id"] in positions:
+            index = positions[record["id"]]
+            existing = merged[index]
+            for key in ("valid_from", "valid_until"):
+                if record.get(key) in (None, "") and existing.get(key) not in (None, ""):
+                    record[key] = existing[key]
+            merged[index] = {
+                **existing,
+                **record,
+            }
+            updated += 1
+        else:
+            positions[record["id"]] = len(merged)
+            merged.append(record)
+            added += 1
+
+    data["spots"] = merged
+    data["last_collected_at"] = now_text
+    deleted, unknown, remaining_count = prune_expired(data, now)
+    return added, updated, deleted, unknown, remaining_count
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -860,12 +942,47 @@ def main():
     parser.add_argument("--max-pages", type=int, default=20)
     parser.add_argument("--delay", type=float, default=2.0)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument(
+        "--prune-only",
+        action="store_true",
+        help="Web収集をせず、既存spots.jsonの終了情報だけを削除する",
+    )
     args = parser.parse_args()
 
     logging.basicConfig(
         level=logging.INFO,
         format="%(levelname)s %(message)s",
     )
+
+    data = read_json(SPOTS_FILE, {"spots": []})
+
+    if isinstance(data, list):
+        data = {"spots": data}
+
+    if not isinstance(data, dict) or not isinstance(data.get("spots"), list):
+        raise ValueError("spots.json の形式が不正です。更新を中止します。")
+
+    if not all(isinstance(spot, dict) for spot in data["spots"]):
+        raise ValueError("spots.json に不正な要素があります。")
+
+    now = datetime.now(JST)
+
+    if args.prune_only:
+        deleted, unknown, remaining_count = prune_expired(data, now)
+        LOG.info(
+            "整理: 削除%s件 / 残存%s件 / 終了日時不明%s件",
+            deleted,
+            remaining_count,
+            unknown,
+        )
+        if args.dry_run:
+            LOG.info("dry-run: spots.json は変更していません。")
+            return 0
+        if deleted:
+            atomic_write_json(SPOTS_FILE, data)
+        else:
+            LOG.info("変更なし: spots.json を更新していません。")
+        return 0
 
     venues_raw = read_json(VENUES_FILE, {})
 
@@ -887,10 +1004,16 @@ def main():
             LOG.error("収集元を処理できません: %s / %s", source_url, exc)
 
     if not collected:
-        LOG.error(
-            "抽出0件。spots.json は変更しません。"
-            "debug/events のHTMLとreportを確認してください。"
+        deleted, unknown, remaining_count = prune_expired(data, now)
+        LOG.warning(
+            "抽出0件。既存JSONは空にはせず整理のみ実施: "
+            "削除%s件 / 残存%s件 / 終了日時不明%s件",
+            deleted,
+            remaining_count,
+            unknown,
         )
+        if deleted:
+            atomic_write_json(SPOTS_FILE, data)
         return 2
 
     records = list(collected.values())
@@ -903,54 +1026,22 @@ def main():
         )
         return 0
 
-    data = read_json(SPOTS_FILE, {"spots": []})
-
-    if isinstance(data, list):
-        data = {"spots": data}
-
-    if not isinstance(data, dict) or not isinstance(data.get("spots"), list):
-        raise ValueError("spots.json の形式が不正です。更新を中止します。")
-
-    if not all(isinstance(spot, dict) for spot in data["spots"]):
-        raise ValueError("spots.json に不正な要素があります。")
-
-    # IDなしの既存スポットも消さずに維持
-    merged = list(data["spots"])
-    positions = {
-        spot["id"]: index
-        for index, spot in enumerate(merged)
-        if spot.get("id")
-    }
-
-    now = datetime.now(JST).isoformat(timespec="seconds")
-    added = 0
-    updated = 0
-
-    for record in records:
-        record["last_fetched_at"] = now
-
-        if record["id"] in positions:
-            index = positions[record["id"]]
-            merged[index] = {
-                **merged[index],
-                **record,
-            }
-            updated += 1
-        else:
-            positions[record["id"]] = len(merged)
-            merged.append(record)
-            added += 1
-
-    data["spots"] = merged
-    data["last_collected_at"] = now
+    collected_at = datetime.now(JST)
+    added, updated, deleted, unknown, remaining_count = merge_records(
+        data,
+        records,
+        collected_at,
+    )
 
     atomic_write_json(SPOTS_FILE, data)
 
     LOG.info(
-        "完了: 新規%s件 / 更新%s件 / 全体%s件",
+        "完了: 新規%s件 / 更新%s件 / 削除%s件 / 残存%s件 / 終了日時不明%s件",
         added,
         updated,
-        len(merged),
+        deleted,
+        remaining_count,
+        unknown,
     )
 
     return 0

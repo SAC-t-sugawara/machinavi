@@ -265,21 +265,6 @@ a {
 
 .filter.active .filter-count { color: var(--accent); }
 
-.ongoing-filter {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  white-space: nowrap;
-  color: #5d6d7c;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.ongoing-filter input {
-  width: 16px;
-  height: 16px;
-  accent-color: var(--accent);
-}
 
 /* ==========================================
    メイン：地図＋リスト
@@ -875,11 +860,6 @@ a {
     height: 38px;
   }
 
-  .ongoing-filter {
-    grid-column: 2;
-    grid-row: 1;
-    font-size: 10px;
-  }
 
   .filters {
     grid-column: 1 / -1;
@@ -1250,9 +1230,6 @@ a {
   font-size: 12px;
 }
 
-.ongoing-filter {
-  font-size: 13px;
-}
 
 /* 地図上の操作 */
 .map-label {
@@ -1405,10 +1382,6 @@ a {
     font-size: 13px;
   }
 
-  .ongoing-filter {
-    font-size: 12px;
-  }
-
   .mobile-tabs button {
     font-size: 13px;
   }
@@ -1463,10 +1436,6 @@ a {
 
     <nav class="filters" id="filters" aria-label="カテゴリ"></nav>
 
-    <label class="ongoing-filter">
-      <input id="ongoingOnly" type="checkbox">
-      開催中のみ
-    </label>
   </section>
 
   <nav class="mobile-tabs" aria-label="表示の切り替え">
@@ -1888,17 +1857,12 @@ function renderFilters() {
 function getFilteredSpots() {
   const now = Date.now();
   const query = $("search").value.trim().toLocaleLowerCase("ja");
-  const ongoingOnly = $("ongoingOnly").checked;
 
   const result = SPOTS.filter(spot => {
     // 終了した情報は、通常表示から除外
     if (isExpired(spot, now)) return false;
 
     if (category !== "all" && spot.category !== category) {
-      return false;
-    }
-
-    if (ongoingOnly && !isOngoing(spot)) {
       return false;
     }
 
@@ -2027,16 +1991,19 @@ function renderList() {
    詳細パネル
 ========================================== */
 function renderDetail() {
-  const spot = SPOTS.find(s => s.id === selectedId);
+  const foundSpot = SPOTS.find(s => s.id === selectedId);
+  const visibleSpot = foundSpot && !isExpired(foundSpot) ? foundSpot : null;
 
-  $("detail").hidden = !spot;
-  $("mapPanel").classList.toggle("has-detail", Boolean(spot));
+  $("detail").hidden = !visibleSpot;
+  $("mapPanel").classList.toggle("has-detail", Boolean(visibleSpot));
 
-  if (!spot) {
+  if (!visibleSpot) {
+    if (selectedId) selectedId = null;
     $("detail").innerHTML = "";
     return;
   }
 
+  const spot = visibleSpot;
   const info = categoryInfo(spot);
   const phoneNumber = spot.phone.replace(/[^\d+*#,;]/g, "");
   const phone = phoneNumber
@@ -2130,7 +2097,7 @@ function setMode(mode) {
 
 function selectSpot(id, source = "list") {
   const spot = SPOTS.find(s => s.id === id);
-  if (!spot) return;
+  if (!spot || isExpired(spot)) return;
 
   selectedId = id;
 
@@ -2203,7 +2170,6 @@ function render({ fit = false, resetScroll = false } = {}) {
 function resetFilters() {
   category = "all";
   $("search").value = "";
-  $("ongoingOnly").checked = false;
   $("sort").value = "default";
   selectedId = null;
   render({ fit: true, resetScroll: true });
@@ -2313,10 +2279,6 @@ $("search").addEventListener("input", () => {
   render({ resetScroll: true });
 });
 
-$("ongoingOnly").addEventListener("change", () => {
-  render({ fit: true, resetScroll: true });
-});
-
 $("sort").addEventListener("change", () => {
   if ($("sort").value === "distance" && !userLocation) {
     $("sort").value = "default";
@@ -2373,10 +2335,51 @@ requestAnimationFrame(() => {
   }
 });
 
-// 開きっぱなしでも開催中表示が古くなりすぎないようにする
-setInterval(() => {
+let expirySignature = "";
+
+function currentExpirySignature() {
+  const now = Date.now();
+  return SPOTS.map(spot =>
+    `${spot.id}:${isExpired(spot, now) ? "expired" : "visible"}:` +
+    `${isOngoing(spot) ? "ongoing" : "not-ongoing"}`
+  ).join("|");
+}
+
+function refreshTimeDependentState() {
+  const signature = currentExpirySignature();
+  if (signature === expirySignature) return;
+
+  const listScroll = $("spotList").scrollTop;
+  const detailScroll = $("detail").scrollTop;
+  const focus = document.activeElement;
+  const focusCard = focus?.closest("[data-card]")?.dataset.card;
+  const mapView = map ? { center: map.getCenter(), zoom: map.getZoom() } : null;
+
   render();
-}, 60000);
+  expirySignature = currentExpirySignature();
+
+  $("spotList").scrollTop = listScroll;
+  $("detail").scrollTop = detailScroll;
+
+  if (focusCard) {
+    document.querySelector(`[data-card="${focusCard}"] [data-spot]`)
+      ?.focus({ preventScroll: true });
+  } else if (focus && focus !== document.body) {
+    focus.focus?.({ preventScroll: true });
+  }
+
+  if (map && mapView) {
+    map.setView(mapView.center, mapView.zoom, { animate: false });
+  }
+}
+
+expirySignature = currentExpirySignature();
+
+setInterval(refreshTimeDependentState, 60000);
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) refreshTimeDependentState();
+});
 </script>
 </body>
 </html>

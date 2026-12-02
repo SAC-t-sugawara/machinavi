@@ -4,6 +4,8 @@ on:
   schedule:
     # UTC 火曜・金曜 03:00 → 日本時間 火曜・金曜 12:00
     - cron: '0 3 * * 2,5'
+    # UTC 毎日 15:00 → 日本時間 毎日 00:00
+    - cron: '0 15 * * *'
   workflow_dispatch:
 
 # 同じ収集処理が同時にデータを書き換えるのを防ぐ
@@ -42,10 +44,17 @@ jobs:
             "beautifulsoup4>=4.12,<5"
 
       - name: Run event collector
+        if: github.event.schedule != '0 15 * * *'
+        continue-on-error: true
         run: |
           python scripts/collect_events.py \
             --max-pages 20 \
             --delay 2
+
+      - name: Prune expired records
+        id: prune
+        if: always()
+        run: python scripts/collect_events.py --prune-only
 
       # 取得0件などで失敗しても、調査用HTMLとレポートを残す
       - name: Upload collector diagnostics
@@ -57,8 +66,9 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-      # 収集が正常終了した場合のみ実行される
+      # 整理に成功し、かつ内容が変更された場合のみコミット
       - name: Commit and push changes
+        if: steps.prune.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

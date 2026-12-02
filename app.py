@@ -1,12 +1,20 @@
 import json
 import math
-from datetime import datetime, time
+import sys
+from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from urllib.parse import urlsplit
 
 import streamlit as st
 import streamlit.components.v1 as components
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from scripts.lifecycle import (
+    JST as LIFECYCLE_JST,
+    datetime_milliseconds,
+    is_expired,
+)
 
 
 # ============================================
@@ -74,7 +82,7 @@ st.markdown(
 # ============================================
 # データ読み込み
 # ============================================
-@st.cache_data(ttl=60)
+@st.cache_data(ttl=300)
 def load_spots():
     paths = [
         BASE_DIR / "data" / "spots.json",
@@ -181,32 +189,18 @@ def date_to_ms(value, *, end_of_day=False):
     タイムゾーンなしの日時は日本時間として扱う。
     終了日が日付だけの場合は、その日の終わりまで有効。
     """
-    if not value:
-        return None
-
-    try:
-        raw = str(value).strip()
-
-        if len(raw) == 10:
-            day = datetime.strptime(raw, "%Y-%m-%d").date()
-            clock = time.max if end_of_day else time.min
-            dt = datetime.combine(day, clock, tzinfo=JST)
-        else:
-            dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
-            if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=JST)
-
-        return int(dt.timestamp() * 1000)
-
-    except (ValueError, TypeError, OverflowError, OSError):
-        return None
+    return datetime_milliseconds(value, end_of_day=end_of_day)
 
 
 spots, warning = load_spots()
 
 normalized = []
+server_now = datetime.now(LIFECYCLE_JST)
 
 for index, spot in enumerate(spots):
+    if is_expired(spot, server_now):
+        continue
+
     lat, lng = valid_coordinates(spot.get("location"))
 
     normalized.append(

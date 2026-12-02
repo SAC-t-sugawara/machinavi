@@ -94,6 +94,15 @@ streamlit run app.py
 手動で即時実行する場合:
 - GitHubリポジトリ → Actions → Collect Events & Update Map → Run workflow
 
+終了情報の整理だけを実行する場合:
+
+```bash
+python scripts/collect_events.py --prune-only
+python scripts/collect_events.py --prune-only --dry-run
+```
+
+終了日時が不正なデータや期間の前後関係が不正なデータは、推測補正せず警告対象として残します。
+
 ---
 
 ## 技術構成
