@@ -154,23 +154,6 @@
       "source_url": "https://toyama-brand.jp/area/takaoka/"
     },
     {
-      "id": "768d260d-5ee3-5321-8889-4ba28d50ef72",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "第30回 下水道ポスターコンクール 入賞作品展",
-      "description": "イオンモール高岡の東館1F、レストラン街入口で開かれる、下水道をテーマにしたポスターコンクールの入賞作品展です。第30回を迎える催しで、子どもたちが「下水道」について学んだことを絵と言葉で表現した作品が並びます。暮らしを支える下水道の役割を、子どもたちならではの視点や色づかいで感じ取れるのが魅力です。お買い物や食事のついでに立ち寄れる場所なので、気軽にのぞいてみてはいかがでしょうか。主催・問い合わせ先は富山県下水道公社です。作品を通して、下水道に関心を持つきっかけになることを",
-      "venue": "イオンモール高岡",
-      "address": "富山県高岡市",
-      "location": null,
-      "phone": null,
-      "valid_from": "2026-11-27T00:00:00+09:00",
-      "valid_until": "2026-12-02T23:59:59+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/ec19b95b20f/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-01T16:33:30+09:00"
-    },
-    {
       "id": "ed335a5e-97a9-5ee7-b0ff-a04087d10a0f",
       "municipality_code": "16202",
       "category": "event",
