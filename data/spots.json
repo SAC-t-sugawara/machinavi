@@ -180,12 +180,12 @@
       "address": "富山県高岡市",
       "location": null,
       "phone": null,
-      "valid_from": "2026-12-04T00:00:00+09:00",
-      "valid_until": "2026-12-13T23:59:59+09:00",
+      "valid_from": "2026-12-04T00:00:00.000+09:00",
+      "valid_until": "2026-12-13T23:59:59.999+09:00",
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/edb47cd2cad/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-01T16:33:30+09:00"
+      "last_fetched_at": "2026-12-04T22:45:16+09:00"
     },
     {
       "id": "954f2965-aa06-5153-9593-3df7fc1b02fb",
@@ -197,12 +197,12 @@
       "address": "富山県高岡市",
       "location": null,
       "phone": null,
-      "valid_from": "2026-12-04T00:00:00+09:00",
-      "valid_until": "2026-12-25T23:59:59+09:00",
+      "valid_from": "2026-12-04T00:00:00.000+09:00",
+      "valid_until": "2026-12-25T23:59:59.999+09:00",
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/ef4faeaa523/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-01T16:33:30+09:00"
+      "last_fetched_at": "2026-12-04T22:45:16+09:00"
     },
     {
       "id": "58814014-8a85-5264-b099-3daf326a6c3c",
@@ -214,12 +214,12 @@
       "address": "富山県高岡市",
       "location": null,
       "phone": null,
-      "valid_from": "2026-12-05T00:00:00+09:00",
-      "valid_until": "2026-12-05T23:59:59+09:00",
+      "valid_from": "2026-12-05T00:00:00.000+09:00",
+      "valid_until": "2026-12-05T23:59:59.999+09:00",
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/e3089d55c03/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-01T16:33:30+09:00"
+      "last_fetched_at": "2026-12-04T22:45:16+09:00"
     },
     {
       "id": "169cbd4a-ab1b-5b80-b763-4799a354919d",
@@ -231,12 +231,12 @@
       "address": "富山県高岡市",
       "location": null,
       "phone": null,
-      "valid_from": "2026-12-05T00:00:00+09:00",
-      "valid_until": "2026-12-05T23:59:59+09:00",
+      "valid_from": "2026-12-05T00:00:00.000+09:00",
+      "valid_until": "2026-12-05T23:59:59.999+09:00",
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/eae8d640fbb/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-01T16:33:30+09:00"
+      "last_fetched_at": "2026-12-04T22:45:16+09:00"
     },
     {
       "id": "979e2ef9-0201-518d-ac88-8f2f9e2b327a",
@@ -248,12 +248,12 @@
       "address": "富山県高岡市",
       "location": null,
       "phone": null,
-      "valid_from": "2026-12-05T00:00:00+09:00",
-      "valid_until": "2026-12-05T23:59:59+09:00",
+      "valid_from": "2026-12-05T00:00:00.000+09:00",
+      "valid_until": "2026-12-05T23:59:59.999+09:00",
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/eac690ead44/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-01T16:33:30+09:00"
+      "last_fetched_at": "2026-12-04T22:45:16+09:00"
     },
     {
       "id": "f26c261e-c948-517b-b93f-b27350313b73",
@@ -265,12 +265,12 @@
       "address": "富山県高岡市",
       "location": null,
       "phone": null,
-      "valid_from": "2026-12-05T00:00:00+09:00",
-      "valid_until": "2026-12-06T23:59:59+09:00",
+      "valid_from": "2026-12-05T00:00:00.000+09:00",
+      "valid_until": "2026-12-06T23:59:59.999+09:00",
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/e7b1f85b4a0/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-01T16:33:30+09:00"
+      "last_fetched_at": "2026-12-04T22:45:16+09:00"
     },
     {
       "id": "ced92f24-528c-5348-a714-39fe750c4dc1",
@@ -282,12 +282,12 @@
       "address": "富山県高岡市",
       "location": null,
       "phone": null,
-      "valid_from": "2026-12-05T00:00:00+09:00",
-      "valid_until": "2026-12-06T23:59:59+09:00",
+      "valid_from": "2026-12-05T00:00:00.000+09:00",
+      "valid_until": "2026-12-06T23:59:59.999+09:00",
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/e15782b97f0/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-01T16:33:30+09:00"
+      "last_fetched_at": "2026-12-04T22:45:16+09:00"
     },
     {
       "id": "271ac5ee-7deb-5e17-b873-f54bca40ea9c",
@@ -299,12 +299,12 @@
       "address": "富山県高岡市",
       "location": null,
       "phone": null,
-      "valid_from": "2026-12-05T00:00:00+09:00",
-      "valid_until": "2027-02-14T23:59:59+09:00",
+      "valid_from": "2026-12-05T00:00:00.000+09:00",
+      "valid_until": "2027-02-14T23:59:59.999+09:00",
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/e36c2a80985/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-01T16:33:30+09:00"
+      "last_fetched_at": "2026-12-04T22:45:16+09:00"
     },
     {
       "id": "19896a9c-6f2e-564a-a445-36dfc461e8b3",
@@ -316,12 +316,12 @@
       "address": "富山県高岡市",
       "location": null,
       "phone": null,
-      "valid_from": "2026-12-06T00:00:00+09:00",
-      "valid_until": "2026-12-06T23:59:59+09:00",
+      "valid_from": "2026-12-06T00:00:00.000+09:00",
+      "valid_until": "2026-12-06T23:59:59.999+09:00",
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/eafd46ae83f/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-01T16:33:30+09:00"
+      "last_fetched_at": "2026-12-04T22:45:16+09:00"
     },
     {
       "id": "3b1b782e-afe2-5815-a40c-89ae4d2116db",
@@ -333,12 +333,12 @@
       "address": "富山県高岡市",
       "location": null,
       "phone": null,
-      "valid_from": "2026-12-06T00:00:00+09:00",
-      "valid_until": "2026-12-06T23:59:59+09:00",
+      "valid_from": "2026-12-06T00:00:00.000+09:00",
+      "valid_until": "2026-12-06T23:59:59.999+09:00",
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/e5cd4ee9574/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-01T16:33:30+09:00"
+      "last_fetched_at": "2026-12-04T22:45:16+09:00"
     },
     {
       "id": "0b3fe0eb-117b-50cc-a8d5-afc643214d61",
@@ -350,12 +350,12 @@
       "address": "富山県高岡市",
       "location": null,
       "phone": null,
-      "valid_from": "2026-12-06T00:00:00+09:00",
-      "valid_until": "2026-12-06T23:59:59+09:00",
+      "valid_from": "2026-12-06T00:00:00.000+09:00",
+      "valid_until": "2026-12-06T23:59:59.999+09:00",
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/eaf2133971a/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-01T16:33:30+09:00"
+      "last_fetched_at": "2026-12-04T22:45:16+09:00"
     },
     {
       "id": "f6e9fcb1-c8c8-567f-b04a-5c6157811d12",
@@ -367,12 +367,12 @@
       "address": "富山県高岡市",
       "location": null,
       "phone": null,
-      "valid_from": "2026-12-06T00:00:00+09:00",
-      "valid_until": "2026-12-06T23:59:59+09:00",
+      "valid_from": "2026-12-06T00:00:00.000+09:00",
+      "valid_until": "2026-12-06T23:59:59.999+09:00",
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/ed31fec674d/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-01T16:33:30+09:00"
+      "last_fetched_at": "2026-12-04T22:45:16+09:00"
     },
     {
       "id": "09b65c8a-f63a-5f84-813c-6d71e8db4287",
@@ -384,12 +384,12 @@
       "address": "富山県高岡市",
       "location": null,
       "phone": null,
-      "valid_from": "2026-12-06T00:00:00+09:00",
-      "valid_until": "2026-12-06T23:59:59+09:00",
+      "valid_from": "2026-12-06T00:00:00.000+09:00",
+      "valid_until": "2026-12-06T23:59:59.999+09:00",
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/e6e26f3a888/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-01T16:33:30+09:00"
+      "last_fetched_at": "2026-12-04T22:45:16+09:00"
     },
     {
       "id": "6aa82fb9-5ce0-52f5-9cb8-ce0e23efcfa0",
@@ -401,12 +401,12 @@
       "address": "富山県高岡市",
       "location": null,
       "phone": null,
-      "valid_from": "2026-12-08T00:00:00+09:00",
-      "valid_until": "2026-12-08T23:59:59+09:00",
+      "valid_from": "2026-12-08T00:00:00.000+09:00",
+      "valid_until": "2026-12-08T23:59:59.999+09:00",
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/ec727f911e1/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-01T16:33:30+09:00"
+      "last_fetched_at": "2026-12-04T22:45:16+09:00"
     },
     {
       "id": "08dade2d-150a-5c4c-9d16-d4460058882e",
@@ -418,12 +418,12 @@
       "address": "富山県高岡市",
       "location": null,
       "phone": null,
-      "valid_from": "2026-12-10T00:00:00+09:00",
-      "valid_until": "2026-12-13T23:59:59+09:00",
+      "valid_from": "2026-12-10T00:00:00.000+09:00",
+      "valid_until": "2026-12-13T23:59:59.999+09:00",
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/e5a1d8ac634/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-01T16:33:30+09:00"
+      "last_fetched_at": "2026-12-04T22:45:16+09:00"
     },
     {
       "id": "09fab124-a771-5e6b-8d75-5b34e68682e6",
@@ -435,12 +435,12 @@
       "address": "富山県高岡市",
       "location": null,
       "phone": null,
-      "valid_from": "2026-12-11T00:00:00+09:00",
-      "valid_until": "2026-12-20T23:59:59+09:00",
+      "valid_from": "2026-12-11T00:00:00.000+09:00",
+      "valid_until": "2026-12-20T23:59:59.999+09:00",
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/e36eba3445f/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-01T16:33:30+09:00"
+      "last_fetched_at": "2026-12-04T22:45:16+09:00"
     },
     {
       "id": "04c36716-6e38-58fd-bde2-8bee3d749509",
@@ -458,6 +458,57 @@
       "source_url": "https://toyama-brand.jp/event/e6e89091452/",
       "managed_by": "machinavi-event-collector-v2",
       "last_fetched_at": "2026-12-01T16:33:30+09:00"
+    },
+    {
+      "id": "68dacb63-9d40-5bb4-bea0-af7c67ac8d74",
+      "municipality_code": "16202",
+      "category": "event",
+      "name": "献血実施会場にて骨髄バンクドナー登録会",
+      "description": "イオンモール高岡の献血会場で、骨髄バンクのドナー登録会が開かれます。場所は東館1Fのイオンスタイル南入口です。骨髄バンクのことがよくわからない方にも、説明員が仕組みを丁寧に案内してくれます。登録するかどうか決めていなくても大丈夫です。話だけ聞いてみたい方、パンフレットを読んでみたい方も歓迎されています。ドナー登録には年齢や体重などの条件があります。移植を必要とする患者さんは多く、実際に移植を受けられる方は限られています。ドナーの登録は、待っている患者さんにとって大きな希望にな",
+      "venue": "イオンモール高岡",
+      "address": "富山県高岡市",
+      "location": null,
+      "phone": null,
+      "valid_from": "2026-12-05T00:00:00.000+09:00",
+      "valid_until": "2026-12-05T23:59:59.999+09:00",
+      "is_sponsored": false,
+      "source_url": "https://toyama-brand.jp/event/e2d789975a8/",
+      "managed_by": "machinavi-event-collector-v2",
+      "last_fetched_at": "2026-12-04T22:45:16+09:00"
+    },
+    {
+      "id": "8be0a13b-8f5f-5237-838c-277742054a46",
+      "municipality_code": "16202",
+      "category": "event",
+      "name": "今年の健康納め!「健康チェック会」",
+      "description": "イオンモール高岡の東館1階で開かれる、年末の健康づくりをテーマにしたイベントです。お買い物のついでに気軽に立ち寄れる体験型の内容で、自分の体の状態をチェックできます。センサーに手のひらをあてて野菜の摂取量の目安を調べる「ベジチェック®」、血管年齢の測定、inBody診断などが用意されています。さらに、乳がんのセルフチェック方法を教えてもらえるコーナーもあります。高岡市ヘルスボランティア協議会、高岡市健康増進課、住友生命が協力しています。TAKAOKAアプリの健康管理ポイントが",
+      "venue": "イオンモール高岡",
+      "address": "富山県高岡市",
+      "location": null,
+      "phone": null,
+      "valid_from": "2026-12-08T00:00:00.000+09:00",
+      "valid_until": "2026-12-08T23:59:59.999+09:00",
+      "is_sponsored": false,
+      "source_url": "https://toyama-brand.jp/event/efe048e3a1d/",
+      "managed_by": "machinavi-event-collector-v2",
+      "last_fetched_at": "2026-12-04T22:45:16+09:00"
+    },
+    {
+      "id": "aa47e23d-d6e9-59d5-af6e-43cc77699ede",
+      "municipality_code": "16202",
+      "category": "event",
+      "name": "「カターレ富山2026/27明治安田生命J2リーグ」パブリックビューイング",
+      "description": "イオンモール高岡の西館1F「きときとステージ」で、カターレ富山の明治安田J2リーグ戦をみんなで観戦するパブリックビューイングです。対戦相手は北海道コンサドーレ札幌で、キックオフから試合終了まで、会場で一緒に声援を送れます。観覧席は座席数に限りがあり、立ち見や持ち込みの椅子・ブルーシートでの場所取りはできません。アルコールの持ち込みも控える決まりで、周りのお客さまや近隣店舗への配慮が求められます。カターレ富山のグッズを身に着けて来場すると、お得な特典を受けられる企画も案内されて",
+      "venue": "イオンモール高岡",
+      "address": "富山県高岡市",
+      "location": null,
+      "phone": null,
+      "valid_from": "2026-12-12T00:00:00.000+09:00",
+      "valid_until": "2026-12-12T23:59:59.999+09:00",
+      "is_sponsored": false,
+      "source_url": "https://toyama-brand.jp/event/ea288fae35c/",
+      "managed_by": "machinavi-event-collector-v2",
+      "last_fetched_at": "2026-12-04T22:45:16+09:00"
     }
   ],
   "generated_at": "2026-12-01T06:13:13.230101",
@@ -465,5 +516,5 @@
     "code": "16202",
     "name": "高岡市"
   },
-  "last_collected_at": "2026-12-01T16:33:30+09:00"
+  "last_collected_at": "2026-12-04T22:45:16+09:00"
 }
