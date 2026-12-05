@@ -69,40 +69,6 @@
       "source_url": "https://www.city.takaoka.toyama.jp/garbage"
     },
     {
-      "id": "f9aaa2e6-5659-5e5b-a180-730a5e0739e5",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "高岡駅前マルシェ (12/05)",
-      "description": "地元野菜・手工芸品の販売。子供連れOK。",
-      "address": "富山県高岡市駅前通り",
-      "location": {
-        "lat": 36.748,
-        "lng": 137.0353
-      },
-      "phone": "0766-22-3333",
-      "valid_from": "2026-12-05T10:00:13.227540",
-      "valid_until": "2026-12-05T15:00:13.227540",
-      "is_sponsored": false,
-      "source_url": "https://takaoka-event.jp/marche"
-    },
-    {
-      "id": "f9aaa2e6-5659-5e5b-a180-730a5e0739e5",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "高岡駅前マルシェ (12/05)",
-      "description": "地元野菜・手工芸品の販売。子供連れOK。",
-      "address": "富山県高岡市駅前通り",
-      "location": {
-        "lat": 36.748,
-        "lng": 137.0353
-      },
-      "phone": "0766-22-3333",
-      "valid_from": "2026-12-05T10:00:13.227540",
-      "valid_until": "2026-12-05T15:00:13.227540",
-      "is_sponsored": false,
-      "source_url": "https://takaoka-event.jp/marche"
-    },
-    {
       "id": "1f75dd26-3298-5464-a4d8-a07ed0d14a90",
       "municipality_code": "16202",
       "category": "event",
@@ -201,57 +167,6 @@
       "valid_until": "2026-12-25T23:59:59.999+09:00",
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/ef4faeaa523/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-04T22:45:16+09:00"
-    },
-    {
-      "id": "58814014-8a85-5264-b099-3daf326a6c3c",
-      "municipality_code": "16202",
-      "category": "childcare",
-      "name": "新日本電工Presents 親子で楽しむ0歳児からのコンサートvol.6",
-      "description": "高岡市生涯学習センターホールで開かれる、赤ちゃんから楽しめる親子向けのコンサートです。小さなお子さんと一緒に、生の演奏にふれる機会として企画されています。行進曲「星条旗よ永遠なれ」や「アルメニアン・ダンス」といった迫力ある曲のほか、親子で体を動かせる手遊びうた、チャイコフスキーの「くるみ割り人形」を題材にした音楽絵本など、年齢の低いお子さんも飽きずに過ごせそうなプログラムが並びます。入場は無料ですが、事前の応募と抽選が必要です。未就学児を含む家族で参加する催しなので、初めての",
-      "venue": "高岡市生涯学習センターホール",
-      "address": "富山県高岡市",
-      "location": null,
-      "phone": null,
-      "valid_from": "2026-12-05T00:00:00.000+09:00",
-      "valid_until": "2026-12-05T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/e3089d55c03/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-04T22:45:16+09:00"
-    },
-    {
-      "id": "169cbd4a-ab1b-5b80-b763-4799a354919d",
-      "municipality_code": "16202",
-      "category": "childcare",
-      "name": "わくわくメルヘンランド【クリスマスパーティー】 in オタヤ子ども広場",
-      "description": "御旅屋セリオ3階のオタヤ子ども広場で開かれる、クリスマスをテーマにした子ども向けのパーティーです。毎回人気の催しで、親子でクリスマス気分を満喫できます。事前申込制のワークショップでは、お菓子の家づくり、アドベントカレンダーづくり、グラスサンドアートづくりの3種類から選べます。申込が多い場合は抽選になります。申込なしで参加できる催しも充実しています。みんなで歌うクリスマスソングの合唱、サンタさんからのお菓子のプレゼント、クリスマス用の撮影場所でのサンタさんとの記念撮影が用意され",
-      "venue": "オタヤ子ども広場",
-      "address": "富山県高岡市",
-      "location": null,
-      "phone": null,
-      "valid_from": "2026-12-05T00:00:00.000+09:00",
-      "valid_until": "2026-12-05T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/eae8d640fbb/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-04T22:45:16+09:00"
-    },
-    {
-      "id": "979e2ef9-0201-518d-ac88-8f2f9e2b327a",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "イオンモール高岡の献血",
-      "description": "イオンモール高岡で行われる献血の催しです。医療の現場で必要とされる血液を安定して確保するために、協力を呼びかけています。受付は東館1Fのイオンスタイル南入口です。お買い物のついでに立ち寄れる場所なので、思い立ったときに気軽に参加しやすいのが魅力です。運営は富山県赤十字血液センターです。同じ月には、ほかにも献血の開催が予定されています。人の役に立つ時間を過ごしたい方や、買い物のついでに社会貢献をしたい方に向いています。",
-      "venue": "イオンモール高岡",
-      "address": "富山県高岡市",
-      "location": null,
-      "phone": null,
-      "valid_from": "2026-12-05T00:00:00.000+09:00",
-      "valid_until": "2026-12-05T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/eac690ead44/",
       "managed_by": "machinavi-event-collector-v2",
       "last_fetched_at": "2026-12-04T22:45:16+09:00"
     },
@@ -458,23 +373,6 @@
       "source_url": "https://toyama-brand.jp/event/e6e89091452/",
       "managed_by": "machinavi-event-collector-v2",
       "last_fetched_at": "2026-12-01T16:33:30+09:00"
-    },
-    {
-      "id": "68dacb63-9d40-5bb4-bea0-af7c67ac8d74",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "献血実施会場にて骨髄バンクドナー登録会",
-      "description": "イオンモール高岡の献血会場で、骨髄バンクのドナー登録会が開かれます。場所は東館1Fのイオンスタイル南入口です。骨髄バンクのことがよくわからない方にも、説明員が仕組みを丁寧に案内してくれます。登録するかどうか決めていなくても大丈夫です。話だけ聞いてみたい方、パンフレットを読んでみたい方も歓迎されています。ドナー登録には年齢や体重などの条件があります。移植を必要とする患者さんは多く、実際に移植を受けられる方は限られています。ドナーの登録は、待っている患者さんにとって大きな希望にな",
-      "venue": "イオンモール高岡",
-      "address": "富山県高岡市",
-      "location": null,
-      "phone": null,
-      "valid_from": "2026-12-05T00:00:00.000+09:00",
-      "valid_until": "2026-12-05T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/e2d789975a8/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-04T22:45:16+09:00"
     },
     {
       "id": "8be0a13b-8f5f-5237-838c-277742054a46",
