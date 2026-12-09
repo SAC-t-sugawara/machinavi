@@ -154,23 +154,6 @@
       "last_fetched_at": "2026-12-04T22:45:16+09:00"
     },
     {
-      "id": "6aa82fb9-5ce0-52f5-9cb8-ce0e23efcfa0",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "「第78回人権週間」に伴う啓発活動",
-      "description": "イオンモール高岡で、人権週間にあわせた啓発活動が行われます。毎年この時期に設けられている人権週間は、一人ひとりが人権について考えるきっかけをつくる取り組みで、今回で78回目を迎えます。会場は東館のイオンスタイル北入口と南入口、そしてレストラン街入口です。買い物や食事で訪れたついでに、気軽に立ち寄れる場所で実施されます。啓発グッズの配布も予定されていますが、数に限りがあるため、なくなり次第終了となります。主催は高岡人権擁護委員協議会と富山地方法務局高岡支局です。身近な場所で人権",
-      "venue": "イオンモール高岡",
-      "address": "富山県高岡市高岡市下伏間江383番地",
-      "location": null,
-      "phone": null,
-      "valid_from": "2026-12-08T00:00:00.000+09:00",
-      "valid_until": "2026-12-08T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/ec727f911e1/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-08T22:45:23+09:00"
-    },
-    {
       "id": "08dade2d-150a-5c4c-9d16-d4460058882e",
       "municipality_code": "16202",
       "category": "event",
@@ -218,23 +201,6 @@
       "valid_until": "2026-12-12T23:59:59.999+09:00",
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/e6e89091452/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-08T22:45:23+09:00"
-    },
-    {
-      "id": "8be0a13b-8f5f-5237-838c-277742054a46",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "今年の健康納め!「健康チェック会」",
-      "description": "イオンモール高岡の東館1階で開かれる、年末の健康づくりをテーマにしたイベントです。お買い物のついでに気軽に立ち寄れる体験型の内容で、自分の体の状態をチェックできます。センサーに手のひらをあてて野菜の摂取量の目安を調べる「ベジチェック®」、血管年齢の測定、inBody診断などが用意されています。さらに、乳がんのセルフチェック方法を教えてもらえるコーナーもあります。高岡市ヘルスボランティア協議会、高岡市健康増進課、住友生命が協力しています。TAKAOKAアプリの健康管理ポイントが",
-      "venue": "イオンモール高岡",
-      "address": "富山県高岡市高岡市下伏間江383番地",
-      "location": null,
-      "phone": null,
-      "valid_from": "2026-12-08T00:00:00.000+09:00",
-      "valid_until": "2026-12-08T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/efe048e3a1d/",
       "managed_by": "machinavi-event-collector-v2",
       "last_fetched_at": "2026-12-08T22:45:23+09:00"
     },
