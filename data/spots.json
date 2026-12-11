@@ -222,23 +222,6 @@
       "last_fetched_at": "2026-12-08T22:45:23+09:00"
     },
     {
-      "id": "79e4c20a-2630-5bd3-be3a-a2d35e9451b1",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "リンガーハット 福袋販売",
-      "description": "イオンモール高岡の店頭で、リンガーハットの福袋が今年も販売されます。お食事に使える割引券をはじめ、オリジナルのニットトートバッグやクーポン付きの歳時記カレンダーなど、日常で活躍するアイテムがそろいます。長崎ちゃんぽんの半生麺と濃縮タイプのスープ、工場名物のかりんとう、常温の杏仁豆腐、ちゃんぽん風味のプチポテトも入っていて、ご自宅でもリンガーハットの味を楽しめる内容です。予約は受け付けておらず、なくなり次第終了となります。ちゃんぽん好きの方や、お得に楽しみたい方に向いています。",
-      "venue": "イオンモール高岡",
-      "address": "富山県高岡市高岡市下伏間江383番地",
-      "location": null,
-      "phone": null,
-      "valid_from": "2026-12-10T00:00:00.000+09:00",
-      "valid_until": "2026-12-10T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/e3265cfc83d/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-08T22:45:23+09:00"
-    },
-    {
       "id": "fe6e657a-6f93-5393-a5a3-8191eaca7f41",
       "municipality_code": "16202",
       "category": "event",
