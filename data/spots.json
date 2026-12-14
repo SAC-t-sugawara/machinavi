@@ -103,23 +103,6 @@
       "source_url": "https://toyama-brand.jp/area/takaoka/"
     },
     {
-      "id": "c4c4b714-c52f-5aaf-a556-5929ccea88a0",
-      "municipality_code": "16202",
-      "category": "childcare",
-      "name": "高岡市 NPO・市民活動団体パネル展",
-      "description": "高岡市内で活動するNPOや市民活動団体の取り組みを、パネルで紹介する展示です。福祉や子育て、文化、地域づくり、地域課題の解決など、分野の幅広い団体が参加し、それぞれの活動内容や、活動に込めた思いを知ることができます。会場はイオンモール高岡の東館1F、レストラン街入口です。買い物や食事のついでに気軽に立ち寄れます。身近な地域でどんな人たちがどんな活動をしているのかを知りたい方や、ボランティアなど新しい活動を探している方に向いています。地域をより良くする多彩な取り組みに触れ、新た",
-      "venue": "イオンモール高岡",
-      "address": "富山県高岡市",
-      "location": null,
-      "phone": null,
-      "valid_from": "2026-12-04T00:00:00.000+09:00",
-      "valid_until": "2026-12-13T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/edb47cd2cad/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-04T22:45:16+09:00"
-    },
-    {
       "id": "954f2965-aa06-5153-9593-3df7fc1b02fb",
       "municipality_code": "16202",
       "category": "childcare",
@@ -154,23 +137,6 @@
       "last_fetched_at": "2026-12-04T22:45:16+09:00"
     },
     {
-      "id": "08dade2d-150a-5c4c-9d16-d4460058882e",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "ジェリーズポップコーンの実演販売",
-      "description": "イオンモール高岡の東館1Fで、ジェリーズポップコーンの実演販売が行われます。毎年people人気を集めているイベントで、今回は12月の開催にあわせて、クリスマス限定のパッケージやフレーバーが登場します。お得なセット商品も用意されるとのことです。クリスマス気分を感じられるおやつや、ちょっとした手土産を探している方に向いています。お買い物のついでに立ち寄ってみてはいかがでしょうか。",
-      "venue": "イオンモール高岡",
-      "address": "富山県高岡市高岡市下伏間江383番地",
-      "location": null,
-      "phone": null,
-      "valid_from": "2026-12-10T00:00:00.000+09:00",
-      "valid_until": "2026-12-13T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/e5a1d8ac634/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-08T22:45:23+09:00"
-    },
-    {
       "id": "09fab124-a771-5e6b-8d75-5b34e68682e6",
       "municipality_code": "16202",
       "category": "event",
@@ -188,23 +154,6 @@
       "last_fetched_at": "2026-12-12T03:47:30+09:00"
     },
     {
-      "id": "52f24ddc-ad45-5047-9f43-7aec674edd36",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "【からあげ縁】特別販売",
-      "description": "イオンモール高岡の東館1F PLAZA前で、東館2Fに店を構える「からあげ縁」の特別販売が行われます。普段は店舗で味わうからあげを、この機会ならではのかたちで楽しめます。パック売りが用意されているので、ご家族や友人と分け合ったり、まとめて持ち帰ったりしたい方に向いています。さらに、店舗限定のバーガーも登場します。お得に味わえる機会として案内されており、買い物のついでに立ち寄りやすいイベントです。12月は、ほかにも週末に開催される予定があります。",
-      "venue": "イオンモール高岡",
-      "address": "富山県高岡市高岡市下伏間江383番地",
-      "location": null,
-      "phone": null,
-      "valid_from": "2026-12-12T00:00:00.000+09:00",
-      "valid_until": "2026-12-13T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/edb1e4bf439/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-12T03:47:30+09:00"
-    },
-    {
       "id": "d5296c70-abed-58ad-a668-815a3b751587",
       "municipality_code": "16202",
       "category": "event",
@@ -218,23 +167,6 @@
       "valid_until": "2026-12-14T23:59:59.999+09:00",
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/e18c0f358b7/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-12T03:47:30+09:00"
-    },
-    {
-      "id": "cf6b7eb8-6260-552f-9d76-998b483c54c9",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "創立30周年記念 高岡岳風会吟道大会",
-      "description": "高岡岳風会創立30周年記念の吟道大会",
-      "venue": "富山県高岡文化ホール 大ホール",
-      "address": "富山県高岡市",
-      "location": null,
-      "phone": null,
-      "valid_from": "2026-12-13T00:00:00.000+09:00",
-      "valid_until": "2026-12-13T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/ef41c35cab1/",
       "managed_by": "machinavi-event-collector-v2",
       "last_fetched_at": "2026-12-12T03:47:30+09:00"
     },
