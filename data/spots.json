@@ -52,40 +52,6 @@
       "source_url": "https://www.city.takaoka.toyama.jp/garbage"
     },
     {
-      "id": "1f75dd26-3298-5464-a4d8-a07ed0d14a90",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "高岡市市民文化会館 特別展",
-      "description": "高岡銅器の歴史と現代作家展。入場無料。",
-      "address": "富山県高岡市定塱町",
-      "location": {
-        "lat": 36.7444,
-        "lng": 137.0429
-      },
-      "phone": null,
-      "valid_from": "2026-12-01T09:00:13.227540",
-      "valid_until": "2026-12-15T17:00:13.227540",
-      "is_sponsored": false,
-      "source_url": "https://www.city.takaoka.toyama.jp/culture"
-    },
-    {
-      "id": "1f75dd26-3298-5464-a4d8-a07ed0d14a90",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "高岡市市民文化会館 特別展",
-      "description": "高岡銅器の歴史と現代作家展。入場無料。",
-      "address": "富山県高岡市定塱町",
-      "location": {
-        "lat": 36.7444,
-        "lng": 137.0429
-      },
-      "phone": null,
-      "valid_from": "2026-12-01T09:00:13.227540",
-      "valid_until": "2026-12-15T17:00:13.227540",
-      "is_sponsored": false,
-      "source_url": "https://www.city.takaoka.toyama.jp/culture"
-    },
-    {
       "id": "86ee1b2d-4146-5ed9-bab1-d6491805d8e4",
       "municipality_code": "16202",
       "category": "childcare",
@@ -150,23 +116,6 @@
       "valid_until": "2026-12-20T23:59:59.999+09:00",
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/e36eba3445f/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-12T03:47:30+09:00"
-    },
-    {
-      "id": "d5296c70-abed-58ad-a668-815a3b751587",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "令和8年度冬のたかまちガラポン抽選会",
-      "description": "高岡市中心商店街で冬のお買い物や食事を楽しみながら、ガラポン抽選に挑戦できるイベントです。対象の商店街の加盟店で買い物や飲食をすると、金額に応じて抽選券や補助券がもらえます。\\n抽選会場は御旅屋セリオ2階の特設会場です。景品は商店街で使えるお買い物券を中心に、飲料やお菓子、各商店街からの特別賞まで用意され、当選者は合計450名にのぼります。\\n商店街での冬の買い物を、ちょっとしたお楽しみにつなげたい方や、家族・友人と街歩きをしたい方に向いています。なお、加盟していない店舗やコ",
-      "venue": "高岡市中心商店街",
-      "address": "富山県高岡市",
-      "location": null,
-      "phone": null,
-      "valid_from": "2026-12-12T00:00:00.000+09:00",
-      "valid_until": "2026-12-14T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/e18c0f358b7/",
       "managed_by": "machinavi-event-collector-v2",
       "last_fetched_at": "2026-12-12T03:47:30+09:00"
     },
