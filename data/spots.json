@@ -256,23 +256,6 @@
       "last_fetched_at": "2026-12-12T03:47:30+09:00"
     },
     {
-      "id": "4877e040-55a3-552a-9049-1fd809ee1185",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "富山県伝統産業ものづくり体験 貼り付けコースター体験【イオンモールアプリ会員限定】",
-      "description": "イオンモール高岡で、富山の伝統工芸・高岡銅器に親しめる体験イベントです。高岡銅器の「モメンタムファクトリー・Orii」らしいカラーで彩られたパーツを貼り合わせて、自分だけのコースターを作ります。お子さまから大人まで参加でき、完成したコースターは当日会場で受け取れます。事前の予約は不要で、イオンモールアプリの会員が対象です。お子さまの参加には保護者の同伴が必要です。会場では、時計やアクセサリーなどの小物の販売もあります。銅板をあしらったマグネットが当たるガチャも登場します。クリ",
-      "venue": "イオンモール高岡",
-      "address": "富山県高岡市高岡市下伏間江383番地",
-      "location": null,
-      "phone": null,
-      "valid_from": "2026-12-19T00:00:00.000+09:00",
-      "valid_until": "2026-12-19T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/e0b0d4c3f35/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-18T17:57:31+09:00"
-    },
-    {
       "id": "1ba539e0-8318-55a3-a858-db05c5689f1c",
       "municipality_code": "16202",
       "category": "event",
@@ -322,23 +305,6 @@
       "source_url": "https://toyama-brand.jp/event/e0f0b175afa/",
       "managed_by": "machinavi-event-collector-v2",
       "last_fetched_at": "2026-12-16T07:19:25+09:00"
-    },
-    {
-      "id": "3315b6d3-a750-52af-8178-f4ed1545cc7b",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "イオンモール高岡の献血",
-      "description": "イオンモール高岡の東館1F、イオンスタイル南入口が受付になる献血のイベントです。医療の現場で必要とされる血液を安定して確保するために、協力を呼びかけています。買い物のついでに立ち寄れる場所で行われるので、普段なかなか時間が取れない方も参加しやすい形です。実施は富山県赤十字血液センターが担当しています。同じ月には、ほかにも実施が予定されています。詳しい内容は、センターへの問い合わせでも確認できます。",
-      "venue": "イオンモール高岡",
-      "address": "富山県高岡市高岡市下伏間江383番地",
-      "location": null,
-      "phone": null,
-      "valid_from": "2026-12-19T00:00:00.000+09:00",
-      "valid_until": "2026-12-19T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/ed5291c2caf/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-18T17:57:31+09:00"
     },
     {
       "id": "b6a3bf60-2581-5373-871a-74ede0a58db4",
