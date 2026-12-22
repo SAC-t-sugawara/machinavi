@@ -134,7 +134,7 @@
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/e5d2030f8e1/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-18T17:57:31+09:00"
+      "last_fetched_at": "2026-12-22T18:39:48+09:00"
     },
     {
       "id": "4d715dcb-2967-5737-a7ff-b12163571d99",
@@ -151,7 +151,7 @@
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/e3479a44e2a/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-18T17:57:31+09:00"
+      "last_fetched_at": "2026-12-22T18:39:48+09:00"
     },
     {
       "id": "c03794fe-1fa2-5248-a6d0-76e3a536880a",
@@ -168,7 +168,7 @@
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/e9073528959/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-18T17:57:31+09:00"
+      "last_fetched_at": "2026-12-22T18:39:48+09:00"
     },
     {
       "id": "1ba539e0-8318-55a3-a858-db05c5689f1c",
@@ -185,7 +185,7 @@
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/eb7264f5005/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-18T17:57:31+09:00"
+      "last_fetched_at": "2026-12-22T18:39:48+09:00"
     },
     {
       "id": "be1c0664-2598-5c2b-88e5-adc0e01a0536",
@@ -202,7 +202,7 @@
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/efd686ad02c/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-18T17:57:31+09:00"
+      "last_fetched_at": "2026-12-22T18:39:48+09:00"
     },
     {
       "id": "d76b1739-a64f-5714-b34b-d6b709fc0263",
@@ -236,7 +236,7 @@
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/e96cd9eb57a/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-18T17:57:31+09:00"
+      "last_fetched_at": "2026-12-22T18:39:48+09:00"
     },
     {
       "id": "a94d4954-8a10-5ed9-a562-42dea31a7e4c",
@@ -253,7 +253,7 @@
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/e88376a24fb/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-18T17:57:31+09:00"
+      "last_fetched_at": "2026-12-22T18:39:48+09:00"
     },
     {
       "id": "0f97687e-0ac2-5a89-9f40-5e879a73beb4",
@@ -270,7 +270,7 @@
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/ed975317c5b/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-18T17:57:31+09:00"
+      "last_fetched_at": "2026-12-22T18:39:48+09:00"
     },
     {
       "id": "48164c43-696b-5679-9455-00bdb5465781",
@@ -287,7 +287,7 @@
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/e1193bcce66/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-18T17:57:31+09:00"
+      "last_fetched_at": "2026-12-22T18:39:48+09:00"
     },
     {
       "id": "3ae012ca-7621-5358-aedd-bd20712da1d1",
@@ -304,7 +304,160 @@
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/e6d3416f660/",
       "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-18T17:57:31+09:00"
+      "last_fetched_at": "2026-12-22T18:39:48+09:00"
+    },
+    {
+      "id": "e97eabbd-174e-52d9-b501-3d34faf8f8fe",
+      "municipality_code": "16202",
+      "category": "event",
+      "name": "イオンモール高岡の献血",
+      "description": "イオンモール高岡で行われる献血のイベントです。医療の現場で必要とされる血液を安定して確保するために、来場者への協力を呼びかけています。受付は東館のイオンスタイル南入口です。お買い物の合間に立ち寄れる場所なので、気軽に参加しやすいのが特徴です。お問い合わせ先は富山県赤十字血液センターです。誰かの役に立ちたいという気持ちを、買い物のひとときに形にしてみてはいかがでしょうか。",
+      "venue": "イオンモール高岡",
+      "address": "富山県高岡市高岡市下伏間江383番地",
+      "location": null,
+      "phone": null,
+      "valid_from": "2026-12-26T00:00:00.000+09:00",
+      "valid_until": "2026-12-26T23:59:59.999+09:00",
+      "is_sponsored": false,
+      "source_url": "https://toyama-brand.jp/event/e8afcf9e1ee/",
+      "managed_by": "machinavi-event-collector-v2",
+      "last_fetched_at": "2026-12-22T18:39:48+09:00"
+    },
+    {
+      "id": "1b93a8ef-1a49-55f8-8273-09df0250835c",
+      "municipality_code": "16202",
+      "category": "event",
+      "name": "【からあげ縁】特別販売",
+      "description": "イオンモール高岡の東館1F、PLAZA前で開かれる「からあげ縁」の特別販売です。モール内の東館2Fに店舗を構えるからあげ店が、この機会に合わせて売り場を設けます。パック売りのほか、店舗限定のバーガーも用意されます。お得に味わえる機会として案内されているので、いつものからあげをたっぷり楽しみたい方や、ここでしか買えないメニューが気になる方に向いています。お買い物のついでに、ちょっとした食べ歩きやお持ち帰りのグルメを探している方も、気軽に立ち寄れそうです。",
+      "venue": "イオンモール高岡",
+      "address": "富山県高岡市高岡市下伏間江383番地",
+      "location": null,
+      "phone": null,
+      "valid_from": "2026-12-26T00:00:00.000+09:00",
+      "valid_until": "2026-12-27T23:59:59.999+09:00",
+      "is_sponsored": false,
+      "source_url": "https://toyama-brand.jp/event/e49ce8c8747/",
+      "managed_by": "machinavi-event-collector-v2",
+      "last_fetched_at": "2026-12-22T18:39:48+09:00"
+    },
+    {
+      "id": "845c543a-14be-5e2f-9e6b-59728a5246f5",
+      "municipality_code": "16202",
+      "category": "event",
+      "name": "【丸亀製麺】大晦日 天ぷら販売",
+      "description": "イオンモール高岡の西館1Fフードフォレストにある丸亀製麺の店舗横で、大晦日に天ぷらの販売が行われます。いつもの年越しの食卓に、好みの天ぷらを一品加えて、少し特別な締めくくりにしたい方に向いたイベントです。大晦日限定の商品が用意されますが、数に限りがあるため、売り切れる場合があります。店頭での予約は受け付けていません。お支払いは現金のみなので、事前に準備しておくと安心です。",
+      "venue": "イオンモール高岡",
+      "address": "富山県高岡市高岡市下伏間江383番地",
+      "location": null,
+      "phone": null,
+      "valid_from": "2026-12-31T00:00:00.000+09:00",
+      "valid_until": "2026-12-31T23:59:59.999+09:00",
+      "is_sponsored": false,
+      "source_url": "https://toyama-brand.jp/event/e46447974f9/",
+      "managed_by": "machinavi-event-collector-v2",
+      "last_fetched_at": "2026-12-22T18:39:48+09:00"
+    },
+    {
+      "id": "052333cb-b896-513e-92b7-8701c777b6d7",
+      "municipality_code": "16202",
+      "category": "event",
+      "name": "楽しく作ろう♪ 手作りスノードーム!",
+      "description": "イオンモール高岡の東館2階で開かれる、スノードームの手作り体験イベントです。200種類以上ものキャラクターの中から好きなものを選んで、お正月気分を感じる自分だけの小さな世界をつくれます。お子さまから大人まで、どなたでも気軽に参加できるのが魅力です。お買い物のついでに立ち寄って、新春の思い出になる作品づくりを楽しんでみてはいかがでしょうか。家族や友だちと一緒に、お気に入りのキャラクターを選ぶ時間も盛り上がりそうです。",
+      "venue": "イオンモール高岡",
+      "address": "富山県高岡市高岡市下伏間江383番地",
+      "location": null,
+      "phone": null,
+      "valid_from": "2027-01-02T00:00:00.000+09:00",
+      "valid_until": "2027-01-06T23:59:59.999+09:00",
+      "is_sponsored": false,
+      "source_url": "https://toyama-brand.jp/event/e18a2377b7c/",
+      "managed_by": "machinavi-event-collector-v2",
+      "last_fetched_at": "2026-12-22T18:39:48+09:00"
+    },
+    {
+      "id": "0a8d1492-d6dc-58dc-836c-0c827b3bf583",
+      "municipality_code": "16202",
+      "category": "event",
+      "name": "日本海高岡なべ祭り",
+      "description": "みんなでほっこり、なべ日和",
+      "venue": "高岡市",
+      "address": "富山県高岡市",
+      "location": null,
+      "phone": null,
+      "valid_from": "2027-01-16T00:00:00.000+09:00",
+      "valid_until": "2027-01-17T23:59:59.999+09:00",
+      "is_sponsored": false,
+      "source_url": "https://toyama-brand.jp/event/e10d01443b0/",
+      "managed_by": "machinavi-event-collector-v2",
+      "last_fetched_at": "2026-12-22T18:39:48+09:00"
+    },
+    {
+      "id": "80b0c439-b09e-5701-bf78-0993d794b0ae",
+      "municipality_code": "16202",
+      "category": "childcare",
+      "name": "「テニピン」体験会",
+      "description": "イオンモール高岡の東館1Fセントラルコートで、テニス型ゲーム「テニピン」を体験できるイベントです。スポンジ素材のラケットとやわらかいボールを使うので、運動が苦手なお子さまや初心者でも、ラリーを楽しみやすいのが特長です。オリジナルのハンドラケット作りや、親子で挑戦するラリー、ストラックアウトなど、遊びながら体を動かせる内容がそろっています。日本テニス協会のジュニア向けプログラム「テニスエボリューションプログラム」の体験もあり、ポケモンの「ニャオハ」がテニスの第一歩を応援します。",
+      "venue": "イオンモール高岡",
+      "address": "富山県高岡市高岡市下伏間江383番地",
+      "location": null,
+      "phone": null,
+      "valid_from": "2027-01-16T00:00:00.000+09:00",
+      "valid_until": "2027-01-16T23:59:59.999+09:00",
+      "is_sponsored": false,
+      "source_url": "https://toyama-brand.jp/event/e000b1daeb8/",
+      "managed_by": "machinavi-event-collector-v2",
+      "last_fetched_at": "2026-12-22T18:39:48+09:00"
+    },
+    {
+      "id": "cde2806c-83fa-5d51-b065-2c72f23b33c7",
+      "municipality_code": "16202",
+      "category": "event",
+      "name": "みんなで気軽に楽しもう♪ オペラdeイオンモール",
+      "description": "イオンモール高岡の西館1F きときとコートで開かれる、オペラを気軽に楽しめるステージです。買い物のついでに立ち寄れる身近な会場で、オペラ歌手の迫力ある歌声を間近に味わえます。入場は無料で、予約も要りません。プログラムには、誰もが一度は耳にしたことのある「フニクリ・フニクラ」のほか、オペラ「カルメン」から「闘牛士の歌」や「ハバネラ」などが予定されています。オペラに馴染みのない方でも楽しみやすい選曲です。公演は1日2回で、観覧は先着順です。出演者は決まり次第、公式ページで案内され",
+      "venue": "イオンモール高岡",
+      "address": "富山県高岡市高岡市下伏間江383番地",
+      "location": null,
+      "phone": null,
+      "valid_from": "2027-01-16T00:00:00.000+09:00",
+      "valid_until": "2027-01-16T23:59:59.999+09:00",
+      "is_sponsored": false,
+      "source_url": "https://toyama-brand.jp/event/ea5c8b3af87/",
+      "managed_by": "machinavi-event-collector-v2",
+      "last_fetched_at": "2026-12-22T18:39:48+09:00"
+    },
+    {
+      "id": "d40b6ff7-d2e1-51ad-8b2e-001d0ac28b0e",
+      "municipality_code": "16202",
+      "category": "event",
+      "name": "富山県高岡文化ホール 第2回 芸術フェスティバル",
+      "description": "富山県高岡文化ホールで開かれる、舞台公演・華道展・ワークショップの3本立ての芸術フェスティバルです。ホールの文化教室で人気の講座を、気軽に体験できる機会になっています。ワークショップでは、箏、フラダンス、小唄と三味線、ベリーダンス、津軽三味線・唄といった和洋のさまざまな分野を、それぞれの講師から教わることができます。「やってみたい」と思っていたことを見つけるきっかけにもなりそうです。舞台公演と華道展は入場無料で、気軽に立ち寄れます。体験して、観て、鑑賞して、芸術に親しむ週末を",
+      "venue": "富山県高岡文化ホール",
+      "address": "富山県高岡市",
+      "location": null,
+      "phone": null,
+      "valid_from": "2027-01-16T00:00:00.000+09:00",
+      "valid_until": "2027-01-17T23:59:59.999+09:00",
+      "is_sponsored": false,
+      "source_url": "https://toyama-brand.jp/event/e4678a77a34/",
+      "managed_by": "machinavi-event-collector-v2",
+      "last_fetched_at": "2026-12-22T18:39:48+09:00"
+    },
+    {
+      "id": "d9130b11-8f31-5a51-88bc-732af3b6c7e5",
+      "municipality_code": "16202",
+      "category": "event",
+      "name": "JAXA宇宙飛行士ミッション報告会 宇宙はもう、そこにある! パブリックビューイング",
+      "description": "現役の宇宙飛行士、大西卓哉さんと油井亀美也さんのおふたりが同時に登壇するミッション報告会を、イオンモール高岡の西館1Fきときとステージで見られるパブリックビューイングです。宇宙での生活やこれまでのミッション、「きぼう」の物語、そしてこれからの月探査まで、盛りだくさんの話題が語られます。テーマは、宇宙の玄関口であるISSを通して宇宙をぐっと身近に感じること。宇宙飛行士の言葉で宇宙の今を知りたい方や、宇宙に興味を持ちはじめた方にぴったりです。参加費はかからず、無料で楽しめます。",
+      "venue": "イオンモール高岡",
+      "address": "富山県高岡市高岡市下伏間江383番地",
+      "location": null,
+      "phone": null,
+      "valid_from": "2027-01-17T00:00:00.000+09:00",
+      "valid_until": "2027-01-17T23:59:59.999+09:00",
+      "is_sponsored": false,
+      "source_url": "https://toyama-brand.jp/event/e86ba0fe038/",
+      "managed_by": "machinavi-event-collector-v2",
+      "last_fetched_at": "2026-12-22T18:39:48+09:00"
     }
   ],
   "generated_at": "2026-12-01T06:13:13.230101",
@@ -312,5 +465,5 @@
     "code": "16202",
     "name": "高岡市"
   },
-  "last_collected_at": "2026-12-18T17:57:31+09:00"
+  "last_collected_at": "2026-12-22T18:39:48+09:00"
 }
