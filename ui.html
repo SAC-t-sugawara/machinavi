@@ -2094,17 +2094,17 @@ if (window.L) {
     scrollWheelZoom: true
   }).setView([36.7541, 137.0123], 12);
 
-  // CartoDB Voyager タイル：文字情報を抑えた明るい地図
+  // OpenStreetMap タイル：APIキー不要の公開タイル
   L.tileLayer(
-    "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+    "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     {
       minZoom: 2,
-      maxZoom: 20,
-      subdomains: 'abcd',
+      maxZoom: 19,
       tileSize: 256,
       attribution:
-        '&copy; <a href="https://openstreetmap.org">OpenStreetMap</a> contributors ' +
-        '&copy; <a href="https://carto.com">CARTO</a>'
+        '&copy; <a href="https://www.openstreetmap.org/copyright" ' +
+        'target="_blank" rel="noopener noreferrer">' +
+        'OpenStreetMap</a> contributors'
     }
   ).addTo(map);
 
