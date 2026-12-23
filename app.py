@@ -184,6 +184,41 @@ def valid_coordinates(location):
     return None, None
 
 
+VENUE_COORDINATES = {
+    "イオンモール高岡": {"lat": 36.723892, "lng": 137.017341},
+    "ミュゼふくおかカメラ館": {"lat": 36.711472, "lng": 136.929806},
+    "高岡市美術館": {"lat": 36.7512639, "lng": 137.026615},
+    "富山県高岡文化ホール": {"lat": 36.750398, "lng": 137.028452},
+    "富山県高岡文化ホール 大ホール": {"lat": 36.750398, "lng": 137.028452},
+    "高岡市文化ホール": {"lat": 36.750398, "lng": 137.028452},
+    "高岡市": {"lat": 36.7405, "lng": 137.0163},
+    "高岡古城公園": {"lat": 36.755, "lng": 137.02},
+}
+
+
+def coordinates_for_spot(spot):
+    location = spot.get("location")
+    lat, lng = valid_coordinates(location)
+    if lat is not None:
+        return lat, lng
+
+    venue = text(spot.get("venue")).strip()
+    address = text(spot.get("address")).strip()
+
+    for venue_name, coordinates in VENUE_COORDINATES.items():
+        if venue_name in venue or venue_name in address:
+            return coordinates["lat"], coordinates["lng"]
+
+    if "下伏間江383" in address:
+        return VENUE_COORDINATES["イオンモール高岡"]["lat"], VENUE_COORDINATES["イオンモール高岡"]["lng"]
+    if "中川1-1-30" in address or "中川一丁目1番30号" in address:
+        return VENUE_COORDINATES["高岡市美術館"]["lat"], VENUE_COORDINATES["高岡市美術館"]["lng"]
+    if "中川園町13-1" in address:
+        return VENUE_COORDINATES["富山県高岡文化ホール"]["lat"], VENUE_COORDINATES["富山県高岡文化ホール"]["lng"]
+
+    return None, None
+
+
 def date_to_ms(value, *, end_of_day=False):
     """
     タイムゾーンなしの日時は日本時間として扱う。
@@ -201,7 +236,7 @@ for index, spot in enumerate(spots):
     if is_expired(spot, server_now):
         continue
 
-    lat, lng = valid_coordinates(spot.get("location"))
+    lat, lng = coordinates_for_spot(spot)
 
     normalized.append(
         {
