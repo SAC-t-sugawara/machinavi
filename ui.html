@@ -167,6 +167,26 @@ a {
   font-size: 12px;
 }
 
+.region-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.region-picker select {
+  min-height: 38px;
+  min-width: 150px;
+  padding: 0 34px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+  color: #344d60;
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .data-label {
   border: 1px solid var(--line);
   background: white;
@@ -1786,7 +1806,12 @@ body, button, input, select { font-size: 16px; }
     </div>
 
     <div class="header-meta">
-      <span class="city-label">富山県 高岡市</span>
+      <label class="region-picker" for="regionSelect">
+        表示地域
+        <select id="regionSelect" aria-label="表示地域">
+          <option value="takaoka">富山県 高岡市</option>
+        </select>
+      </label>
       <span class="data-label">
         <i></i><span id="totalCount">0</span> スポット
       </span>
@@ -1907,6 +1932,18 @@ let map = null;
 let markerLayer = null;
 let selectionLayer = null;
 let toastTimer = null;
+let regionMask = null;
+
+const REGIONS = {
+  takaoka: {
+    label: "富山県 高岡市",
+    center: [36.7541, 137.0123],
+    bounds: [
+      [36.635, 136.82],
+      [36.825, 137.12]
+    ]
+  }
+};
 
 const reducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
@@ -1932,6 +1969,45 @@ function categoryInfo(spot) {
 
 function hasLocation(spot) {
   return Number.isFinite(spot.lat) && Number.isFinite(spot.lng);
+}
+
+function setRegionView(regionKey) {
+  const region = REGIONS[regionKey];
+  if (!region || !map) return;
+
+  if (regionMask) regionMask.clearLayers();
+
+  if (!regionMask) {
+    regionMask = L.featureGroup().addTo(map);
+  }
+
+  const [[south, west], [north, east]] = region.bounds;
+  const maskStyle = {
+    stroke: false,
+    fillColor: "#718096",
+    fillOpacity: 0.16,
+    interactive: false
+  };
+
+  regionMask.addLayer(L.polygon([
+    [90, -180], [90, 180], [north, 180], [north, -180]
+  ], maskStyle));
+  regionMask.addLayer(L.polygon([
+    [-90, -180], [-90, 180], [south, 180], [south, -180]
+  ], maskStyle));
+  regionMask.addLayer(L.polygon([
+    [south, -180], [north, -180], [north, west], [south, west]
+  ], maskStyle));
+  regionMask.addLayer(L.polygon([
+    [south, east], [north, east], [north, 180], [south, 180]
+  ], maskStyle));
+
+  document.querySelector(".brand h1 span").textContent = `· ${regionKey === "takaoka" ? "高岡" : region.label}`;
+  map.fitBounds(region.bounds, {
+    padding: [28, 28],
+    maxZoom: 13,
+    animate: !reducedMotion
+  });
 }
 
 function isOngoing(spot) {
@@ -2125,6 +2201,7 @@ if (window.L) {
 
   L.control.zoom({ position: "bottomright" }).addTo(map);
   selectionLayer = L.layerGroup().addTo(map);
+  setRegionView("takaoka");
   markerLayer = L.markerClusterGroup
     ? L.markerClusterGroup({
         showCoverageOnHover: false,
@@ -2742,6 +2819,10 @@ $("fitButton").addEventListener("click", () => {
 
 $("locationButton").addEventListener("click", locateUser);
 
+$("regionSelect").addEventListener("change", event => {
+  setRegionView(event.target.value);
+});
+
 document.querySelectorAll(".mobile-tabs button").forEach(button => {
   button.addEventListener("click", () => setMode(button.dataset.mode));
 });
@@ -2763,7 +2844,7 @@ render();
 requestAnimationFrame(() => {
   if (map) {
     map.invalidateSize();
-    fitVisible(false);
+    setRegionView($("regionSelect").value);
   }
 });
 
