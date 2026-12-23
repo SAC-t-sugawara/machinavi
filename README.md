@@ -50,6 +50,9 @@ machinavi/
 │       └── collect_events.yml      ← GitHub Actions（毎週自動実行）
 └── data/
     ├── spots.json                  ← 地図に表示するデータ
+    ├── venues.json                 ← 会場名と緯度経度の辞書
+    ├── municipalities.json         ← 市町村選択・収集元・地図範囲の設定
+    ├── takaoka.geojson             ← 高岡市の行政区域境界
     └── .geocache.json              ← ジオコーディングキャッシュ（自動生成）
 ```
 
@@ -137,6 +140,49 @@ python scripts/collect_events.py --prune-only --dry-run
 | `valid_until` | string | 有効終了日時（ISO 8601） |
 | `is_sponsored` | boolean | 広告ピンフラグ |
 | `source_url` | string | 情報元URL |
+
+---
+
+## 市町村別対応（高岡市を基本として拡張）
+
+市町村の選択肢と地図表示は、`data/municipalities.json` を唯一の設定元として管理します。
+
+```json
+{
+  "default": "takaoka",
+  "municipalities": [
+    {
+      "key": "takaoka",
+      "label": "富山県 高岡市",
+      "prefecture": "富山県",
+      "name": "高岡市",
+      "municipalityCode": "16202",
+      "boundaryFile": "data/takaoka.geojson",
+      "collectorSource": "https://toyama-brand.jp/area/takaoka/",
+      "center": [36.7541, 137.0123],
+      "bounds": [[36.635, 136.82], [36.825, 137.12]]
+    }
+  ]
+}
+```
+
+### 新しい市町村を追加する手順
+
+1. `data/municipalities.json` の `municipalities` 配列へ、画面表示名・自治体コード・収集元URL・地図中心・行政境界ファイルを追加する。
+2. 行政区域GeoJSONを `data/<自治体key>.geojson` として追加する。形式は国土数値情報の行政区域データに準拠し、GeoJSONの座標系をWGS84（経度・緯度）とする。
+3. `data/spots.json` の各スポットに、設定の `municipalityCode` と一致する `municipality_code` を設定する。
+4. `data/venues.json` に会場名、住所、緯度経度を登録する。登録済み会場は毎日のイベント収集でも座標が維持される。
+5. 収集元が複数ある場合は、対象市町村ごとの収集処理と `collectorSource` を追加する。
+
+### フォールバックと互換性
+
+- `municipalities.json` の `default` が初期表示市町村。
+- `boundaryFile` が未設定または読み込めない場合は、設定の `bounds` または矩形表示へフォールバック。
+- `municipality_code` が未設定の既存スポットは、互換性維持のため現在の既定自治体に属するものとして扱う。
+- スポットに座標がない場合は、`location`、`venues.json`、会場名・住所の順で補完を試みる。
+- 表示地域を変更すると、地図範囲とスポット一覧の両方を `municipality_code` に基づいて絞り込む。
+
+GeoJSONの運用上、行政区域境界は自治体コードで管理し、UI側へ市町村名をハードコードしない。将来の市町村追加では、設定ファイルと境界ファイル、スポットデータ、会場辞書を揃える。
 
 ---
 

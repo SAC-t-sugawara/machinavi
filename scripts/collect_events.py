@@ -56,11 +56,29 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SPOTS_FILE = BASE_DIR / "data" / "spots.json"
 VENUES_FILE = BASE_DIR / "data" / "venues.json"
+MUNICIPALITIES_FILE = BASE_DIR / "data" / "municipalities.json"
 DEBUG_DIR = BASE_DIR / "debug" / "events"
 
-DEFAULT_SOURCE = "https://toyama-brand.jp/area/takaoka/"
+try:
+    MUNICIPALITY_CONFIG = json.loads(MUNICIPALITIES_FILE.read_text(encoding="utf-8"))
+except (OSError, json.JSONDecodeError):
+    MUNICIPALITY_CONFIG = {"default": "takaoka", "municipalities": []}
 
-MUNICIPALITY_CODE = "16202"
+municipality_items = MUNICIPALITY_CONFIG.get("municipalities", [])
+DEFAULT_MUNICIPALITY_KEY = MUNICIPALITY_CONFIG.get("default", "takaoka")
+DEFAULT_MUNICIPALITY = next(
+    (
+        item for item in municipality_items
+        if isinstance(item, dict) and item.get("key") == DEFAULT_MUNICIPALITY_KEY
+    ),
+    {},
+)
+
+DEFAULT_SOURCE = DEFAULT_MUNICIPALITY.get(
+    "collectorSource",
+    "https://toyama-brand.jp/area/takaoka/",
+)
+MUNICIPALITY_CODE = str(DEFAULT_MUNICIPALITY.get("municipalityCode", "16202"))
 MANAGED_BY = "machinavi-event-collector-v2"
 USER_AGENT = "MachiNaviBot/0.2"
 JST = ZoneInfo("Asia/Tokyo")

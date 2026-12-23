@@ -1809,7 +1809,6 @@ body, button, input, select { font-size: 16px; }
       <label class="region-picker" for="regionSelect">
         表示地域
         <select id="regionSelect" aria-label="表示地域">
-          <option value="takaoka">富山県 高岡市</option>
         </select>
       </label>
       <span class="data-label">
@@ -1923,6 +1922,7 @@ const OTHER_CATEGORY = {
 const $ = id => document.getElementById(id);
 
 let category = "all";
+let selectedRegion = MUNICIPALITY_CONFIG.default || "takaoka";
 let selectedId = null;
 let visibleSpots = [];
 let userLocation = null;
@@ -1934,16 +1934,28 @@ let selectionLayer = null;
 let toastTimer = null;
 let regionMask = null;
 
-const REGIONS = {
-  takaoka: {
+const MUNICIPALITY_CONFIG = DATA.municipalities || {
+  default: "takaoka",
+  municipalities: [{
+    key: "takaoka",
     label: "富山県 高岡市",
+    municipalityCode: "16202",
     center: [36.7541, 137.0123],
-    bounds: [
-      [36.635, 136.82],
-      [36.825, 137.12]
-    ]
-  }
+    bounds: [[36.635, 136.82], [36.825, 137.12]]
+  }]
 };
+
+const REGIONS = Object.fromEntries(
+  (MUNICIPALITY_CONFIG.municipalities || []).map(municipality => {
+    const region = DATA.regions?.[municipality.key] || {};
+    return [municipality.key, {
+      label: municipality.label,
+      municipalityCode: municipality.municipalityCode,
+      center: municipality.center || region.center,
+      bounds: municipality.bounds || region.bounds
+    }];
+  })
+);
 
 const reducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
@@ -1971,9 +1983,22 @@ function hasLocation(spot) {
   return Number.isFinite(spot.lat) && Number.isFinite(spot.lng);
 }
 
+function renderRegionSelect() {
+  const select = $("regionSelect");
+  const municipalities = MUNICIPALITY_CONFIG.municipalities || [];
+
+  select.innerHTML = municipalities.map(municipality =>
+    `<option value="${esc(municipality.key)}">${esc(municipality.label)}</option>`
+  ).join("");
+
+  select.value = MUNICIPALITY_CONFIG.default || municipalities[0]?.key || "";
+}
+
 function setRegionView(regionKey) {
   const region = REGIONS[regionKey];
   if (!region || !map) return;
+
+  selectedRegion = regionKey;
 
   if (regionMask) regionMask.clearLayers();
 
@@ -2236,7 +2261,7 @@ if (window.L) {
 
   L.control.zoom({ position: "bottomright" }).addTo(map);
   selectionLayer = L.layerGroup().addTo(map);
-  setRegionView("takaoka");
+  setRegionView(MUNICIPALITY_CONFIG.default || "takaoka");
   markerLayer = L.markerClusterGroup
     ? L.markerClusterGroup({
         showCoverageOnHover: false,
@@ -2363,10 +2388,19 @@ function renderFilters() {
 function getFilteredSpots() {
   const now = Date.now();
   const query = $("search").value.trim().toLocaleLowerCase("ja");
+  const municipalityCode = REGIONS[selectedRegion]?.municipalityCode;
 
   const result = SPOTS.filter(spot => {
     // 終了した情報は、通常表示から除外
     if (isExpired(spot, now)) return false;
+
+    if (
+      municipalityCode &&
+      spot.municipality_code &&
+      spot.municipality_code !== municipalityCode
+    ) {
+      return false;
+    }
 
     if (category !== "all" && spot.category !== category) {
       return false;
@@ -2856,6 +2890,7 @@ $("locationButton").addEventListener("click", locateUser);
 
 $("regionSelect").addEventListener("change", event => {
   setRegionView(event.target.value);
+  render({ resetScroll: true });
 });
 
 document.querySelectorAll(".mobile-tabs button").forEach(button => {
@@ -2874,6 +2909,7 @@ if (DATA.warning) {
   $("footerNote").title = DATA.warning;
 }
 
+renderRegionSelect();
 render();
 
 requestAnimationFrame(() => {

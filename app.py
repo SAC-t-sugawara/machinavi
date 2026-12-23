@@ -242,6 +242,7 @@ for index, spot in enumerate(spots):
         {
             # 元データのIDが重複・未設定でもUIが壊れない内部ID
             "id": f"spot-{index}",
+            "municipality_code": text(spot.get("municipality_code")),
             "name": text(spot.get("name")).strip() or "名称未設定",
             "category": text(spot.get("category")).strip(),
             "address": text(spot.get("address")),
@@ -259,19 +260,40 @@ for index, spot in enumerate(spots):
     )
 
 try:
-    with (BASE_DIR / "data" / "takaoka.geojson").open("r", encoding="utf-8") as f:
-        takaoka_boundary = json.load(f)
-except (OSError, ValueError):
-    takaoka_boundary = None
+    with (BASE_DIR / "data" / "municipalities.json").open("r", encoding="utf-8") as f:
+        municipality_config = json.load(f)
+except (OSError, ValueError, json.JSONDecodeError):
+    municipality_config = {"default": "takaoka", "municipalities": []}
+
+municipality_items = municipality_config.get("municipalities", [])
+municipality_regions = {}
+
+for municipality in municipality_items:
+    if not isinstance(municipality, dict):
+        continue
+
+    key = municipality.get("key")
+    boundary_file = municipality.get("boundaryFile")
+    boundary = None
+
+    if key and boundary_file:
+        try:
+            with (BASE_DIR / boundary_file).open("r", encoding="utf-8") as f:
+                boundary = json.load(f)
+        except (OSError, ValueError):
+            pass
+
+    municipality_regions[key] = {
+        "boundary": boundary,
+        "center": municipality.get("center"),
+        "bounds": municipality.get("bounds"),
+    }
 
 payload = {
     "spots": normalized,
     "warning": warning,
-    "regions": {
-        "takaoka": {
-            "boundary": takaoka_boundary,
-        }
-    },
+    "municipalities": municipality_config,
+    "regions": municipality_regions,
 }
 
 # </script> 等によるHTMLへの割り込みを防ぐ

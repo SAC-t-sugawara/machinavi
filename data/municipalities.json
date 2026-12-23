@@ -1,0 +1,16 @@
+{
+  "default": "takaoka",
+  "municipalities": [
+    {
+      "key": "takaoka",
+      "label": "富山県 高岡市",
+      "prefecture": "富山県",
+      "name": "高岡市",
+      "municipalityCode": "16202",
+      "boundaryFile": "data/takaoka.geojson",
+      "collectorSource": "https://toyama-brand.jp/area/takaoka/",
+      "center": [36.7541, 137.0123],
+      "bounds": [[36.635, 136.82], [36.825, 137.12]]
+    }
+  ]
+}
