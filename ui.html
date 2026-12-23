@@ -1982,36 +1982,63 @@ function setRegionView(regionKey) {
   }
 
   const [[south, west], [north, east]] = region.bounds;
-  const maskStyle = {
-    stroke: false,
-    fillColor: "#718096",
-    fillOpacity: 0.38,
-    interactive: false
-  };
+  const boundary = DATA.regions?.[regionKey]?.boundary;
+  let targetBounds = region.bounds;
 
-  regionMask.addLayer(L.polygon([
-    [90, -180], [90, 180], [north, 180], [north, -180]
-  ], maskStyle));
-  regionMask.addLayer(L.polygon([
-    [-90, -180], [-90, 180], [south, 180], [south, -180]
-  ], maskStyle));
-  regionMask.addLayer(L.polygon([
-    [south, -180], [north, -180], [north, west], [south, west]
-  ], maskStyle));
-  regionMask.addLayer(L.polygon([
-    [south, east], [north, east], [north, 180], [south, 180]
-  ], maskStyle));
-  regionMask.addLayer(L.rectangle(region.bounds, {
-    stroke: true,
-    color: "#087F78",
-    weight: 4,
-    opacity: 0.95,
-    fill: false,
-    interactive: false
-  }));
+  if (boundary?.geometry?.type === "Polygon") {
+    const rings = boundary.geometry.coordinates.map(ring =>
+      ring.map(([lng, lat]) => [lat, lng])
+    );
+    const outer = [
+      [90, -180],
+      [90, 180],
+      [-90, 180],
+      [-90, -180],
+      [90, -180]
+    ];
+
+    regionMask.addLayer(L.polygon([outer, ...rings], {
+      stroke: false,
+      fillColor: "#718096",
+      fillOpacity: 0.38,
+      fillRule: "evenodd",
+      interactive: false
+    }));
+
+    const boundaryLayer = L.geoJSON(boundary, {
+      style: {
+        color: "#087F78",
+        weight: 4,
+        opacity: 0.95,
+        fill: false,
+        interactive: false
+      }
+    });
+    regionMask.addLayer(boundaryLayer);
+    targetBounds = boundaryLayer.getBounds();
+  } else {
+    const maskStyle = {
+      stroke: false,
+      fillColor: "#718096",
+      fillOpacity: 0.38,
+      interactive: false
+    };
+    regionMask.addLayer(L.polygon([
+      [90, -180], [90, 180], [north, 180], [north, -180]
+    ], maskStyle));
+    regionMask.addLayer(L.polygon([
+      [-90, -180], [-90, 180], [south, 180], [south, -180]
+    ], maskStyle));
+    regionMask.addLayer(L.polygon([
+      [south, -180], [north, -180], [north, west], [south, west]
+    ], maskStyle));
+    regionMask.addLayer(L.polygon([
+      [south, east], [north, east], [north, 180], [south, 180]
+    ], maskStyle));
+  }
 
   document.querySelector(".brand h1 span").textContent = `· ${regionKey === "takaoka" ? "高岡" : region.label}`;
-  map.fitBounds(region.bounds, {
+  map.fitBounds(targetBounds, {
     padding: [28, 28],
     maxZoom: 13,
     animate: !reducedMotion

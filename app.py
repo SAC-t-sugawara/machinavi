@@ -258,9 +258,20 @@ for index, spot in enumerate(spots):
         }
     )
 
+try:
+    with (BASE_DIR / "data" / "takaoka.geojson").open("r", encoding="utf-8") as f:
+        takaoka_boundary = json.load(f)
+except (OSError, ValueError):
+    takaoka_boundary = None
+
 payload = {
     "spots": normalized,
     "warning": warning,
+    "regions": {
+        "takaoka": {
+            "boundary": takaoka_boundary,
+        }
+    },
 }
 
 # </script> 等によるHTMLへの割り込みを防ぐ
