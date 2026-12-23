@@ -1985,7 +1985,7 @@ function setRegionView(regionKey) {
   const maskStyle = {
     stroke: false,
     fillColor: "#718096",
-    fillOpacity: 0.16,
+    fillOpacity: 0.38,
     interactive: false
   };
 
@@ -2001,6 +2001,14 @@ function setRegionView(regionKey) {
   regionMask.addLayer(L.polygon([
     [south, east], [north, east], [north, 180], [south, 180]
   ], maskStyle));
+  regionMask.addLayer(L.rectangle(region.bounds, {
+    stroke: true,
+    color: "#087F78",
+    weight: 4,
+    opacity: 0.95,
+    fill: false,
+    interactive: false
+  }));
 
   document.querySelector(".brand h1 span").textContent = `· ${regionKey === "takaoka" ? "高岡" : region.label}`;
   map.fitBounds(region.bounds, {
