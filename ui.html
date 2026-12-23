@@ -1537,6 +1537,21 @@ body, button, input, select { font-size: 16px; }
 }
 .marker-cluster span { line-height: 1; }
 
+.spot-tooltip {
+  border: 0 !important;
+  border-radius: 9px;
+  padding: 5px 8px;
+  background: rgba(255, 255, 255, .96);
+  color: #263d4d;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(25, 45, 65, .18);
+}
+
+.spot-tooltip::before {
+  border-top-color: rgba(255, 255, 255, .96) !important;
+}
+
 .list-heading { padding: 17px 18px 14px; }
 .list-heading h2 { font-size: 18px; }
 .result-count { font-size: 15px; }
@@ -2094,17 +2109,15 @@ if (window.L) {
     scrollWheelZoom: true
   }).setView([36.7541, 137.0123], 12);
 
-  // OpenStreetMap タイル：APIキー不要の公開タイル
+  // Esri Light Gray Base：淡色で道路・主要地物を読みやすく表示
   L.tileLayer(
-    "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
     {
       minZoom: 2,
-      maxZoom: 19,
+      maxZoom: 20,
       tileSize: 256,
       attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright" ' +
-        'target="_blank" rel="noopener noreferrer">' +
-        'OpenStreetMap</a> contributors'
+        'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ'
     }
   ).addTo(map);
 
@@ -2124,6 +2137,10 @@ if (window.L) {
         })
       }).addTo(map)
     : L.layerGroup().addTo(map);
+
+  map.on("zoomend", () => {
+    if (typeof renderMarkers === "function") renderMarkers();
+  });
 
   new ResizeObserver(() => {
     requestAnimationFrame(() => map.invalidateSize());
@@ -2165,7 +2182,10 @@ function renderMarkers() {
 
     marker.bindTooltip(esc(spot.name), {
       direction: "top",
-      offset: [0, -16]
+      offset: [0, -20],
+      permanent: selected || map.getZoom() >= 15,
+      opacity: 1,
+      className: "spot-tooltip"
     });
 
     marker.on("click", () => selectSpot(spot.id, "marker"));
