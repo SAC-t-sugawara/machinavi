@@ -416,11 +416,11 @@ a {
   height: 34px;
   display: grid;
   place-items: center;
-  border: 3px solid white;
+  border: 5px solid white;
   border-radius: 50%;
   background: var(--pin-color);
   font-size: 16px;
-  box-shadow: 0 3px 10px rgba(25,45,65,.25);
+  box-shadow: 0 5px 14px rgba(25,45,65,.38);
   transition: box-shadow .15s, transform .15s;
 }
 
@@ -1476,8 +1476,6 @@ body, button, input, select { font-size: 16px; }
 }
 
 .map-panel, .sidebar { border-color: #dbe6e3; }
-.leaflet-tile-pane { filter: saturate(.35) contrast(.88) brightness(1.08); }
-
 .leaflet-control-zoom a {
   width: 42px !important;
   height: 42px !important;
@@ -1509,9 +1507,9 @@ body, button, input, select { font-size: 16px; }
 .pin {
   width: 38px;
   height: 38px;
-  border-width: 3px;
+  border-width: 5px;
   font-size: 17px;
-  box-shadow: 0 4px 13px rgba(21, 45, 58, .32);
+  box-shadow: 0 5px 14px rgba(21, 45, 58, .38);
 }
 
 .pin.selected {
@@ -1627,7 +1625,13 @@ body, button, input, select { font-size: 16px; }
   font-size: 13px;
 }
 .card-hint { color: #536a7c; }
-.card-links { display: flex; align-items: center; gap: 4px; }
+.card-links {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
 
 .card-link-button, .source-link, .map-link {
   min-height: 40px;
@@ -1804,21 +1808,10 @@ body, button, input, select { font-size: 16px; }
       <div id="map"></div>
 
       <div class="map-top">
-        <div class="map-label">
-          📍 高岡市周辺 <small>まちの「行きたい」を見つける</small>
-        </div>
-
         <div class="map-tools">
           <button class="tool" id="fitButton" type="button">全体表示</button>
           <button class="tool" id="locationButton" type="button">◎ 現在地</button>
         </div>
-      </div>
-
-      <div class="legend" aria-label="地図の凡例">
-        <span><i style="background:#ed8066"></i>イベント</span>
-        <span><i style="background:#639de5"></i>子育て</span>
-        <span><i style="background:#53a58a"></i>暮らし</span>
-        <span><i style="background:#dd6470"></i>防災</span>
       </div>
 
       <section
@@ -1875,10 +1868,10 @@ const SPOTS = DATA.spots;
 
 const CATEGORIES = {
   all:       { label: "すべて",     icon: "▦",  color: "#718096" },
-  event:     { label: "イベント", icon: "🎪", color: "#ed8066" },
-  childcare: { label: "子育て",   icon: "🍼", color: "#639de5" },
-  life:      { label: "暮らし",   icon: "🏠", color: "#53a58a" },
-  disaster:  { label: "防災",     icon: "🚨", color: "#dd6470" }
+  event:     { label: "イベント", icon: "🎪", color: "#FF5A5F" },
+  childcare: { label: "子育て",   icon: "🍼", color: "#0EA5E9" },
+  life:      { label: "暮らし",   icon: "🏠", color: "#10B981" },
+  disaster:  { label: "防災",     icon: "🚨", color: "#F59E0B" }
 };
 
 const OTHER_CATEGORY = {
@@ -1944,7 +1937,17 @@ function isExpired(spot, now = Date.now()) {
   );
 }
 
+function shortAddress(address) {
+  if (!address) return "住所の記載なし";
+  return address
+    .replace(/^富山県/, "")
+    .replace(/^高岡市/, "")
+    .replace(/^\s+/, "");
+}
+
 function stateBadge(spot) {
+  if (spot.category !== "event") return "";
+
   if (isOngoing(spot)) {
     return '<span class="state-chip">● 開催中</span>';
   }
@@ -2053,7 +2056,7 @@ function sourceLink(spot, variant = "card") {
     const className = isDetail ? "source-action" : "source-link";
     const label = isDetail
       ? "掲載元の公式情報を見る"
-      : "公式情報を見る";
+      : "公式情報 ↗";
 
     return `
       <a
@@ -2091,17 +2094,16 @@ if (window.L) {
     scrollWheelZoom: true
   }).setView([36.7541, 137.0123], 12);
 
-  // OpenStreetMap 標準タイル：APIキー不要
+  // CartoDB Voyager タイル：文字情報を抑えた明るい地図
   L.tileLayer(
-    "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
     {
       minZoom: 2,
       maxZoom: 19,
       tileSize: 256,
       attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright" ' +
-        'target="_blank" rel="noopener noreferrer">' +
-        'OpenStreetMap</a> contributors'
+        '&copy; <a href="https://openstreetmap.org">OpenStreetMap</a> contributors ' +
+        '&copy; <a href="https://carto.com">CARTO</a>'
     }
   ).addTo(map);
 
@@ -2300,6 +2302,7 @@ function renderList() {
       <article
         class="card ${spot.id === selectedId ? "selected" : ""}"
         data-card="${spot.id}"
+        style="border-left: 4px solid ${info.color}"
       >
         <button
           type="button"
@@ -2320,13 +2323,15 @@ function renderList() {
 
           <h3 class="card-name">${esc(spot.name)}</h3>
 
-          <div class="card-dates">
-            <span class="date-chip">${esc(dateRange(spot))}</span>
-            ${stateBadge(spot)}
-          </div>
+          ${spot.category === "event" ? `
+            <div class="card-dates">
+              <span class="date-chip">${esc(dateRange(spot))}</span>
+              ${stateBadge(spot)}
+            </div>
+          ` : ""}
 
           <p class="card-address">
-            📍 ${esc(spot.address || "住所の記載なし")}
+            📍 ${esc(shortAddress(spot.address))}
           </p>
 
           <p class="card-description">
@@ -2335,16 +2340,6 @@ function renderList() {
         </button>
 
         <div class="card-bottom">
-          <button
-            type="button"
-            class="card-link-button"
-            data-spot="${spot.id}"
-            ${hasLocation(spot) ? "" : "disabled"}
-            aria-label="${esc(spot.name)}をアプリ内の地図で表示"
-          >
-            ${hasLocation(spot) ? "地図で見る" : "位置情報なし"}
-          </button>
-
           <div class="card-links">
             ${sourceLink(spot, "card")}
 
@@ -2354,7 +2349,7 @@ function renderList() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="${esc(spot.name)}をGoogleマップで開く"
-            >外部地図を開く ↗</a>
+            >経路案内 ↗</a>
           </div>
         </div>
       </article>
@@ -2404,14 +2399,16 @@ function renderDetail() {
     </div>
 
     <div class="detail-body">
-      <div class="card-dates">
-        <span class="date-chip">${esc(dateRange(spot))}</span>
-        ${stateBadge(spot)}
-      </div>
+      ${spot.category === "event" ? `
+        <div class="card-dates">
+          <span class="date-chip">${esc(dateRange(spot))}</span>
+          ${stateBadge(spot)}
+        </div>
+      ` : ""}
 
       <div class="detail-meta">
         <span aria-hidden="true">📍</span>
-        <span>${esc(spot.address || "住所の記載なし")}</span>
+        <span>${esc(shortAddress(spot.address))}</span>
 
         <span aria-hidden="true">☎</span>
         <span>${phone}</span>
