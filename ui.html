@@ -1922,7 +1922,7 @@ const OTHER_CATEGORY = {
 const $ = id => document.getElementById(id);
 
 let category = "all";
-let selectedRegion = MUNICIPALITY_CONFIG.default || "takaoka";
+
 let selectedId = null;
 let visibleSpots = [];
 let userLocation = null;
@@ -1956,6 +1956,8 @@ const REGIONS = Object.fromEntries(
     }];
   })
 );
+
+let selectedRegion = MUNICIPALITY_CONFIG.default || "takaoka";
 
 const reducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
