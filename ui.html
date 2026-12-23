@@ -2110,16 +2110,26 @@ if (window.L) {
   }).setView([36.7541, 137.0123], 12);
 
   // Esri Light Gray Base：淡色で道路・主要地物を読みやすく表示
-  L.tileLayer(
+  const esriTile = L.tileLayer(
     "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
     {
       minZoom: 2,
-      maxZoom: 20,
+      maxZoom: 19,
+      maxNativeZoom: 16,
       tileSize: 256,
       attribution:
         'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ'
     }
-  ).addTo(map);
+  );
+
+  esriTile.on("tileerror", event => {
+    if (!event.tile._machinaviFallback) {
+      event.tile._machinaviFallback = true;
+      event.tile.src =
+        `https://tile.openstreetmap.org/${event.coords.z}/${event.coords.x}/${event.coords.y}.png`;
+    }
+  });
+  esriTile.addTo(map);
 
   L.control.zoom({ position: "bottomright" }).addTo(map);
   selectionLayer = L.layerGroup().addTo(map);
