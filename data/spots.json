@@ -52,40 +52,6 @@
       "source_url": "https://www.city.takaoka.toyama.jp/garbage"
     },
     {
-      "id": "86ee1b2d-4146-5ed9-bab1-d6491805d8e4",
-      "municipality_code": "16202",
-      "category": "childcare",
-      "name": "高岡市の会場",
-      "description": "イオンモール高岡で開催。12/4 金 〜 12/25 金 ｜ イオンモール高岡 ｜ 子ども",
-      "address": "富山県高岡市下牧岡133番地",
-      "location": {
-        "lat": 36.7308,
-        "lng": 137.0115
-      },
-      "phone": null,
-      "valid_from": "2026-12-04T00:00:00",
-      "valid_until": "2026-12-25T23:59:59",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/area/takaoka/"
-    },
-    {
-      "id": "954f2965-aa06-5153-9593-3df7fc1b02fb",
-      "municipality_code": "16202",
-      "category": "childcare",
-      "name": "ポケモンしんかラリー",
-      "description": "イオンモール高岡で開催される、スマートフォンを使ったデジタルスタンプラリーです。シリーズ第3弾となる今回は、歴代の『ポケットモンスター』に登場する「旅立ちの3匹」がテーマになっています。スタート地点で相棒にするポケモンを選んだら、館内をめぐってスタンプを集めていきます。集めるごとにポケモンが進化していき、最後まで進化させるとオリジナルデザインの壁紙がもらえます。この会場で出会えるのはアローラ地方のポケモンです。お買い物のついでに、親子で相棒選びから楽しめる内容です。参加にはス",
-      "venue": "イオンモール高岡",
-      "address": "富山県高岡市",
-      "location": null,
-      "phone": null,
-      "valid_from": "2026-12-04T00:00:00.000+09:00",
-      "valid_until": "2026-12-25T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/ef4faeaa523/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-04T22:45:16+09:00"
-    },
-    {
       "id": "271ac5ee-7deb-5e17-b873-f54bca40ea9c",
       "municipality_code": "16202",
       "category": "event",
@@ -175,23 +141,6 @@
       "source_url": "https://toyama-brand.jp/event/e9073528959/",
       "managed_by": "machinavi-event-collector-v2",
       "last_fetched_at": "2026-12-25T18:38:12+09:00"
-    },
-    {
-      "id": "1ba539e0-8318-55a3-a858-db05c5689f1c",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "クリスマスチキン販売催事",
-      "description": "イオンモール高岡の東館1F、PLAZA前で、クリスマス向けのチキンが期間限定で並ぶイベントです。和ごはんとカフェ chawan と、からあげ縁の2店舗が出店します。ローストチキンやからあげなど、自宅でそのまま食卓に出せる品を中心に販売します。パーティー料理を一品足したいときや、家族での食事の準備を楽にしたいときに向いています。どちらの店舗も、売り切れた時点で販売を終えます。買い物のついでに立ち寄って、クリスマスのごちそうを選んでみてはいかがでしょうか。",
-      "venue": "イオンモール高岡",
-      "address": "富山県高岡市高岡市下伏間江383番地",
-      "location": null,
-      "phone": null,
-      "valid_from": "2026-12-24T00:00:00.000+09:00",
-      "valid_until": "2026-12-25T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/eb7264f5005/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-22T18:39:48+09:00"
     },
     {
       "id": "be1c0664-2598-5c2b-88e5-adc0e01a0536",
