@@ -86,63 +86,6 @@
       "last_fetched_at": "2026-12-18T17:57:31+09:00"
     },
     {
-      "id": "e57cc38b-800a-5fc3-9f04-59382e2f04ad",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "骨髄バンクドナー登録会",
-      "description": "イオンモール高岡の献血実施会場で、骨髄バンクのドナー登録会が開かれます。骨髄バンクについてよく知らないという方にも、説明員が仕組みや登録のことを詳しく説明してくれるので安心です。献血に訪れた方はもちろん、登録するかどうかは決めていないけれど話だけ聞いてみたい、パンフレットを読んでみたいという方も気軽に立ち寄れます。骨髄バンクを通じた移植を必要とする患者さんは毎年多くいますが、実際に移植を受けられるのはその一部にとどまるそうです。一人でも多くの患者さんを救うため、ドナーの登録が",
-      "venue": "イオンモール高岡",
-      "address": "富山県高岡市下伏間江383番地",
-      "location": {
-        "lat": 36.723892,
-        "lng": 137.017341
-      },
-      "phone": null,
-      "valid_from": "2026-12-26T00:00:00.000+09:00",
-      "valid_until": "2026-12-26T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/e5d2030f8e1/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-25T18:38:12+09:00"
-    },
-    {
-      "id": "4d715dcb-2967-5737-a7ff-b12163571d99",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "第58回富山県立高岡工芸高等学校吹奏楽部 定期演奏会",
-      "description": "高岡工芸高校吹奏楽部の定期演奏会。",
-      "venue": "富山県高岡文化ホール 大ホール",
-      "address": "富山県高岡市",
-      "location": null,
-      "phone": null,
-      "valid_from": "2026-12-26T00:00:00.000+09:00",
-      "valid_until": "2026-12-26T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/e3479a44e2a/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-25T18:38:12+09:00"
-    },
-    {
-      "id": "c03794fe-1fa2-5248-a6d0-76e3a536880a",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "富山県伝統産業ものづくり体験 砺波木工体験【イオンモールアプリ会員限定】",
-      "description": "イオンモール高岡の東館1Fセントラルコートで開かれる、富山の伝統工芸に親しめる木工体験です。砺波木工の技を取り入れた2種類の工作から選べ、お子さまから大人まで参加できます。イオンモールアプリ会員向けのイベントです。ひとつは、羊の焼き絵が入った絵馬形の板に、新年のあいさつを手書きして仕上げる年賀状づくり。離れて暮らす家族へのひと言を添えれば、飾って楽しめる一枚になります。もうひとつは、縦木と横木を小槌で軽くたたいて組み上げる格子のコースターです。マスに色の違う木片をはめ込むと、",
-      "venue": "イオンモール高岡",
-      "address": "富山県高岡市下伏間江383番地",
-      "location": {
-        "lat": 36.723892,
-        "lng": 137.017341
-      },
-      "phone": null,
-      "valid_from": "2026-12-26T00:00:00.000+09:00",
-      "valid_until": "2026-12-26T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/e9073528959/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-25T18:38:12+09:00"
-    },
-    {
       "id": "be1c0664-2598-5c2b-88e5-adc0e01a0536",
       "municipality_code": "16202",
       "category": "event",
@@ -276,26 +219,6 @@
       "valid_until": "2027-01-09T23:59:59.999+09:00",
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/e6d3416f660/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-25T18:38:12+09:00"
-    },
-    {
-      "id": "e97eabbd-174e-52d9-b501-3d34faf8f8fe",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "イオンモール高岡の献血",
-      "description": "イオンモール高岡で行われる献血のイベントです。医療の現場で必要とされる血液を安定して確保するために、来場者への協力を呼びかけています。受付は東館のイオンスタイル南入口です。お買い物の合間に立ち寄れる場所なので、気軽に参加しやすいのが特徴です。お問い合わせ先は富山県赤十字血液センターです。誰かの役に立ちたいという気持ちを、買い物のひとときに形にしてみてはいかがでしょうか。",
-      "venue": "イオンモール高岡",
-      "address": "富山県高岡市下伏間江383番地",
-      "location": {
-        "lat": 36.723892,
-        "lng": 137.017341
-      },
-      "phone": null,
-      "valid_from": "2026-12-26T00:00:00.000+09:00",
-      "valid_until": "2026-12-26T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/e8afcf9e1ee/",
       "managed_by": "machinavi-event-collector-v2",
       "last_fetched_at": "2026-12-25T18:38:12+09:00"
     },
