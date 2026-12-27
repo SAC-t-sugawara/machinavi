@@ -86,26 +86,6 @@
       "last_fetched_at": "2026-12-18T17:57:31+09:00"
     },
     {
-      "id": "be1c0664-2598-5c2b-88e5-adc0e01a0536",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "ポムポムプリンスペシャルステージ ぱぴぷぺPom!",
-      "description": "イオンモール高岡の東館1F セントラルコートで、ポムポムプリンのダンスステージショーと撮影会が開かれます。ステージには、バッドばつ丸も遊びに来てくれます。ステージショーと撮影会の3つの回があり、観覧は無料です。サンリオのキャラクターが好きなお子さまや、ご家族での思い出づくりにぴったりです。1階の優先観覧エリアで見るには整理券が必要です。整理券がなくても、優先観覧エリアの後方や2階以上の立ち見エリアから観覧できます。人気キャラクターの登場なので、案内をよく確認してお出かけくださ",
-      "venue": "イオンモール高岡",
-      "address": "富山県高岡市下伏間江383番地",
-      "location": {
-        "lat": 36.723892,
-        "lng": 137.017341
-      },
-      "phone": null,
-      "valid_from": "2026-12-27T00:00:00.000+09:00",
-      "valid_until": "2026-12-27T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/efd686ad02c/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-25T18:38:12+09:00"
-    },
-    {
       "id": "d76b1739-a64f-5714-b34b-d6b709fc0263",
       "municipality_code": "16202",
       "category": "event",
@@ -121,26 +101,6 @@
       "source_url": "https://toyama-brand.jp/event/e0f0b175afa/",
       "managed_by": "machinavi-event-collector-v2",
       "last_fetched_at": "2026-12-16T07:19:25+09:00"
-    },
-    {
-      "id": "a5f22c0e-0329-5ec6-85df-0ec52ea6f4ef",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "BANDAI CARD GAMES CARAVAN",
-      "description": "バンダイが展開するトレーディングカードゲームを、無料で体験できるツアー型のイベントです。イオンモール高岡の西館1F きときとコートが会場になります。カードを持っていなくても参加できるので、カードゲームに初めて触れる方も気軽に試せます。気になっているゲームのルールや雰囲気を、実際に遊びながらつかめる機会です。体験会に参加するには、デジタル整理券が必要です。配布は参加を希望する日の当日に始まり、事前に入手してから来場する流れです。参加枠に空きがあれば、その場で入手して参加すること",
-      "venue": "イオンモール高岡",
-      "address": "富山県高岡市下伏間江383番地",
-      "location": {
-        "lat": 36.723892,
-        "lng": 137.017341
-      },
-      "phone": null,
-      "valid_from": "2026-12-26T00:00:00.000+09:00",
-      "valid_until": "2026-12-27T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/e96cd9eb57a/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-25T18:38:12+09:00"
     },
     {
       "id": "a94d4954-8a10-5ed9-a562-42dea31a7e4c",
@@ -219,26 +179,6 @@
       "valid_until": "2027-01-09T23:59:59.999+09:00",
       "is_sponsored": false,
       "source_url": "https://toyama-brand.jp/event/e6d3416f660/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-25T18:38:12+09:00"
-    },
-    {
-      "id": "1b93a8ef-1a49-55f8-8273-09df0250835c",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "【からあげ縁】特別販売",
-      "description": "イオンモール高岡の東館1F、PLAZA前で開かれる「からあげ縁」の特別販売です。モール内の東館2Fに店舗を構えるからあげ店が、この機会に合わせて売り場を設けます。パック売りのほか、店舗限定のバーガーも用意されます。お得に味わえる機会として案内されているので、いつものからあげをたっぷり楽しみたい方や、ここでしか買えないメニューが気になる方に向いています。お買い物のついでに、ちょっとした食べ歩きやお持ち帰りのグルメを探している方も、気軽に立ち寄れそうです。",
-      "venue": "イオンモール高岡",
-      "address": "富山県高岡市下伏間江383番地",
-      "location": {
-        "lat": 36.723892,
-        "lng": 137.017341
-      },
-      "phone": null,
-      "valid_from": "2026-12-26T00:00:00.000+09:00",
-      "valid_until": "2026-12-27T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/e49ce8c8747/",
       "managed_by": "machinavi-event-collector-v2",
       "last_fetched_at": "2026-12-25T18:38:12+09:00"
     },
@@ -378,26 +318,6 @@
       "source_url": "https://toyama-brand.jp/event/e86ba0fe038/",
       "managed_by": "machinavi-event-collector-v2",
       "last_fetched_at": "2026-12-22T18:39:48+09:00"
-    },
-    {
-      "id": "29fdd726-9f85-56d5-8c4f-dcc6e01e4f00",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "ユニークベニューTAKAOKA Vol.247 YAMAKO Live",
-      "description": "高岡市の中心市街地で開かれる「ユニークベニューTAKAOKA」シリーズの一環として、YAMAKOさんのライブが御旅屋セリオ5階ホールで行われます。タイトルは「Dreams Come True /始まりの場所」です。本文では、夢は諦めなければ叶うという思いと、叶った今がゴールではなく新しいスタートラインだという決意が語られています。より素敵な歌を届けるために、また一歩を踏み出すという気持ちが込められたステージです。入場は無料なので、街なかで気軽に生の歌声に触れたい方に向いていま",
-      "venue": "高岡市",
-      "address": "富山県高岡市",
-      "location": {
-        "lat": 36.7405,
-        "lng": 137.0163
-      },
-      "phone": null,
-      "valid_from": "2026-12-27T00:00:00.000+09:00",
-      "valid_until": "2026-12-27T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/e82ed07674f/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-25T18:38:12+09:00"
     },
     {
       "id": "c111fd65-e6a0-56b6-ac53-19549337840c",
