@@ -86,23 +86,6 @@
       "last_fetched_at": "2026-12-18T17:57:31+09:00"
     },
     {
-      "id": "d76b1739-a64f-5714-b34b-d6b709fc0263",
-      "municipality_code": "16202",
-      "category": "event",
-      "name": "民芸木工祭",
-      "description": "イオンモール高岡の西館2F、ザ・クロックハウス ニューベーシック前で開かれる、木工製品を集めたイベントです。スプーンやお箸といったカトラリー、毎日の食卓で使いたいお椀、木の風合いを生かした玩具など、いろいろな木工品が並びます。自然素材ならではのぬくもりを、実際に手に取って確かめられるのが魅力です。普段使いの食器を新しくしたい方や、やさしい手ざわりの道具や玩具を探している方にも向いています。買い物のついでに立ち寄って、お気に入りの一品を探してみてはいかがでしょうか。",
-      "venue": "イオンモール高岡",
-      "address": "富山県高岡市高岡市下伏間江383番地",
-      "location": null,
-      "phone": null,
-      "valid_from": "2026-12-16T00:00:00.000+09:00",
-      "valid_until": "2026-12-29T23:59:59.999+09:00",
-      "is_sponsored": false,
-      "source_url": "https://toyama-brand.jp/event/e0f0b175afa/",
-      "managed_by": "machinavi-event-collector-v2",
-      "last_fetched_at": "2026-12-16T07:19:25+09:00"
-    },
-    {
       "id": "a94d4954-8a10-5ed9-a562-42dea31a7e4c",
       "municipality_code": "16202",
       "category": "event",
